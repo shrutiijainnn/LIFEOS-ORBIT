@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if mode == 'register' %}Sign Up{% else %}Log In{% endif %} · LIFEOS ORBIT</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/shell.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}" />
+  <style>
+    .auth-cosmic {
+      min-height: 100vh;
+      position: relative;
+      background-color: #060916;
+      background-image:
+        linear-gradient(90deg, rgba(6, 9, 22, 0.84) 0%, rgba(6, 9, 22, 0.42) 48%, rgba(6, 9, 22, 0.76) 100%),
+        url("{{ url_for('static', filename='images/login-bg.jpg') }}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 44px 20px;
+    }
+
+    .auth-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .auth-top-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .orbit-ring-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #a5f3fc, #6366f1 55%, #1e1b4b 100%);
+      box-shadow: 0 0 16px rgba(129, 140, 248, 0.7);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit-ring-logo::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #060916;
+    }
+
+    .auth-split {
+      max-width: 1200px;
+      width: 100%;
+      margin: 18px auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.92fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .auth-hero-title {
+      font-size: 56px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #93c5fd 0%, #c4b5fd 55%, #e9d5ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .auth-hero-sub {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 6px 0 10px;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .auth-hero-lead {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14.5px;
+      line-height: 1.55;
+      max-width: 440px;
+    }
+
+    .auth-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin: 26px 0 28px;
+    }
+
+    .auth-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .auth-feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .auth-quote {
+      border-left: 2.5px solid #8b5cf6;
+      padding-left: 14px;
+      font-size: 13.5px;
+      font-style: italic;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .auth-glass-card {
+      background: rgba(13, 18, 36, 0.74);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 26px 32px 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .auth-tab {
+      text-align: center;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab:hover {
+      color: #e2e8f0;
+    }
+
+    .auth-tab.active {
+      background: rgba(91, 78, 246, 0.16);
+      color: #ffffff;
+      border-bottom-color: #8b5cf6;
+    }
+
+    .auth-input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .auth-input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .auth-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 42px 0 42px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.55);
+      color: #f8fafc;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .auth-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .auth-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .auth-eye-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+    }
+
+    .auth-eye-btn:hover {
+      color: #e2e8f0;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #5652f5 0%, #7d5cff 100%);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .auth-submit-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .social-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .social-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .auth-notice {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .auth-notice.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .auth-notice.info {
+      display: block;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #c7d2fe;
+    }
+
+    @media (max-width: 960px) {
+      .auth-cosmic { padding: 20px 18px; }
+      .auth-split { grid-template-columns: 1fr; gap: 28px; }
+      .auth-hero-title { font-size: 40px; }
+      .auth-hero-sub { font-size: 21px; }
+      .auth-topbar-quote { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .auth-glass-card { padding: 22px 18px; }
+      .social-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="auth-cosmic">
+  <header class="auth-topbar">
+    <div class="auth-top-brand">
+      <div class="orbit-ring-logo" aria-hidden="true"></div>
+      <span style="font-weight:700;letter-spacing:0.16em;font-size:14px;color:#ffffff;">LIFEOS</span>
+    </div>
+    <span class="auth-topbar-quote" style="font-size:12.5px;color:#cbd5e1;">— A more organized, focused and intelligent you.</span>
+  </header>
+
+  <main class="auth-split">
+    <!-- Left Cosmic Hero -->
+    <section>
+      <h1 class="auth-hero-title">LIFEOS</h1>
+      <div class="auth-hero-sub">Your intelligence. Your life.</div>
+      <p class="auth-hero-lead">
+        Understand. Plan. Create. Predict. Focus. Grow.<br />
+        Everything you need, in one intelligent space.
+      </p>
+
+      <div class="auth-feature-list">
+        <div class="auth-feature-item">
+          <div class="auth-feature-icon" style="color:#818cf8;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#ffffff;">Understand You</div>
+            <div style="font-size:12px;color:#94a3b8;">Your goals, context and progress</div>
+          </div>
+        </div>
+
+        <div class="auth-feature-item">
+          <div class="auth-feature-icon" style="color:#60a5fa;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#ffffff;">Work Smarter</div>
+            <div style="font-size:12px;color:#94a3b8;">Turn information into action</div>
+          </div>
+        </div>
+
+        <div class="auth-feature-item">
+          <div class="auth-feature-icon" style="color:#a78bfa;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#ffffff;">Discover Possibilities</div>
+            <div style="font-size:12px;color:#94a3b8;">Find patterns and predict what's next</div>
+          </div>
+        </div>
+
+        <div class="auth-feature-item">
+          <div class="auth-feature-icon" style="color:#38bdf8;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#ffffff;">Stay Focused</div>
+            <div style="font-size:12px;color:#94a3b8;">Do what matters, with support</div>
+          </div>
+        </div>
+
+        <div class="auth-feature-item">
+          <div class="auth-feature-icon" style="color:#34d399;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 14c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6z"/></svg>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#ffffff;">Feel Better</div>
+            <div style="font-size:12px;color:#94a3b8;">Take intelligent breaks and grow</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-quote">
+        “A more organized,<br />focused and intelligent you.”
+        <div style="font-style:normal;font-size:11.5px;color:#94a3b8;margin-top:4px;">— LIFEOS</div>
+      </div>
+    </section>
+
+    <!-- Right Glassmorphic Auth Card -->
+    <section class="auth-glass-card">
+      <div class="auth-tabs">
+        <a href="{{ url_for('auth.login_page') }}" class="auth-tab {% if mode != 'register' %}active{% endif %}">Login</a>
+        <a href="{{ url_for('auth.register_page') }}" class="auth-tab {% if mode == 'register' %}active{% endif %}">Sign Up</a>
+      </div>
+
+      <h2 style="margin:0 0 6px;font-size:25px;font-weight:700;color:#ffffff;">
+        {% if mode == 'register' %}Create Account{% else %}Welcome Back{% endif %}
+      </h2>
+      <p style="margin:0 0 20px;font-size:13px;color:#94a3b8;line-height:1.5;">
+        {% if mode == 'register' %}
+        Create your LIFEOS account and start your personal intelligence journey.
+        {% else %}
+        Log in to your LIFEOS account and continue your journey.
+        {% endif %}
+      </p>
+
+      <div id="auth-error" class="auth-notice"></div>
+
+      <form id="auth-form" data-mode="{{ mode }}">
+        {% if mode == 'register' %}
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </span>
+          <input id="full_name" class="auth-input" type="text" placeholder="Full Name (e.g. Shruti Jain)" required />
+        </div>
+        {% endif %}
+
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+          </span>
+          <input id="email" class="auth-input" type="email" placeholder="Email / Username" required />
+        </div>
+
+        <div class="auth-input-wrap" style="margin-bottom:10px;">
+          <span class="auth-input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </span>
+          <input id="password" class="auth-input" type="password" placeholder="Password" required />
+          <button id="toggle-password-btn" type="button" class="auth-eye-btn" aria-label="Toggle password visibility">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        {% if mode != 'register' %}
+        <div style="text-align:right;margin-bottom:16px;">
+          <button id="forgot-pw-btn" type="button" style="background:none;border:none;color:#818cf8;font-size:12px;font-weight:500;padding:0;">Forgot password?</button>
+        </div>
+        {% else %}
+        <div style="height:8px;"></div>
+        {% endif %}
+
+        <button type="submit" class="auth-submit-btn">
+          {% if mode == 'register' %}Create Account &rarr;{% else %}Log In &rarr;{% endif %}
+        </button>
+      </form>
+
+      <div class="auth-divider">OR CONTINUE WITH</div>
+
+      <div class="social-row">
+        <button type="button" class="social-btn" data-oauth="Google">
+          <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.9 3.5 14.7 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12S6.8 21.5 12 21.5c6.9 0 9.1-4.8 9.1-7.3 0-.5-.1-.9-.1-1.3H12z"/></svg>
+          Google
+        </button>
+        <button type="button" class="social-btn" data-oauth="Microsoft">
+          <svg width="14" height="14" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg>
+          Microsoft
+        </button>
+        <button type="button" class="social-btn" data-oauth="GitHub">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </button>
+      </div>
+
+      <div style="margin-top:20px;text-align:center;font-size:12.5px;color:#94a3b8;">
+        {% if mode == 'register' %}
+        Already have an account? <a href="{{ url_for('auth.login_page') }}" style="color:#818cf8;font-weight:600;">Login</a>
+        {% else %}
+        Don't have an account? <a href="{{ url_for('auth.register_page') }}" style="color:#818cf8;font-weight:600;">Sign Up</a>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:right;max-width:1240px;width:100%;margin:0 auto;font-size:11.5px;color:#94a3b8;">
+    Built for a more meaningful tomorrow.
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

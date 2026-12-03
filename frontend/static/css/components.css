@@ -1,0 +1,353 @@
+/* ==========================================================================
+   LIFEOS ORBIT — SHARED REUSABLE UI COMPONENTS
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--brand-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--brand-glow);
+}
+
+.btn-primary:hover {
+  background: var(--brand-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-subtle);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  padding: 22px;
+  min-width: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.badge-brand {
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+}
+
+.input-field {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input-field:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-glow);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  border: 1.5px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}
+
+.empty-state-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 10px 0 4px;
+}
+
+.empty-state-desc {
+  font-size: 13px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+/* Pastel Accents Helper Classes */
+.accent-lavender {
+  background: var(--pastel-lavender-bg);
+  color: var(--text-primary);
+}
+.accent-lavender .module-icon-box {
+  background: var(--pastel-lavender-icon);
+  color: var(--pastel-lavender-fg);
+}
+
+.accent-sky {
+  background: var(--pastel-sky-bg);
+  color: var(--text-primary);
+}
+.accent-sky .module-icon-box {
+  background: var(--pastel-sky-icon);
+  color: var(--pastel-sky-fg);
+}
+
+.accent-mint {
+  background: var(--pastel-mint-bg);
+  color: var(--text-primary);
+}
+.accent-mint .module-icon-box {
+  background: var(--pastel-mint-icon);
+  color: var(--pastel-mint-fg);
+}
+
+.accent-rose {
+  background: var(--pastel-rose-bg);
+  color: var(--text-primary);
+}
+.accent-rose .module-icon-box {
+  background: var(--pastel-rose-icon);
+  color: var(--pastel-rose-fg);
+}
+
+.accent-peach {
+  background: var(--pastel-peach-bg);
+  color: var(--text-primary);
+}
+.accent-peach .module-icon-box {
+  background: var(--pastel-peach-icon);
+  color: var(--pastel-peach-fg);
+}
+
+.accent-indigo {
+  background: var(--pastel-indigo-bg);
+  color: var(--text-primary);
+}
+.accent-indigo .module-icon-box {
+  background: var(--pastel-indigo-icon);
+  color: var(--pastel-indigo-fg);
+}
+
+.modern-arrow-orb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(168, 85, 247, 0.14));
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  color: var(--brand-primary);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(91, 78, 246, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition: transform var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+[data-theme="dark"] .modern-arrow-orb {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.22));
+  border-color: rgba(167, 139, 250, 0.35);
+  color: #e0e7ff;
+  box-shadow: 0 4px 12px rgba(91, 78, 246, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+a:hover .modern-arrow-orb,
+button:hover .modern-arrow-orb,
+.lia-cap-card:hover .modern-arrow-orb {
+  transform: translateX(3px) scale(1.06);
+  background: linear-gradient(135deg, #5b4ef6, #8b5cf6);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px var(--brand-glow);
+}
+
+/* ==========================================================================
+   CUSTOM MODERN DROPDOWN (Replaces ugly native OS select menus)
+   ========================================================================== */
+
+.lselect-wrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.lselect-wrap.open {
+  z-index: 120;
+}
+
+.has-open-select,
+.card:has(.lselect-wrap.open),
+.fb-glass-panel:has(.lselect-wrap.open) {
+  position: relative;
+  z-index: 60 !important;
+}
+
+.lselect-trigger {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.lselect-trigger:hover {
+  border-color: var(--brand-primary);
+}
+
+.lselect-wrap.open .lselect-trigger {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-glow);
+}
+
+.lselect-chevron {
+  transition: transform var(--transition);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.lselect-wrap.open .lselect-chevron {
+  transform: rotate(180deg);
+}
+
+.lselect-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: 280px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+  display: none;
+  z-index: 130;
+}
+
+.lselect-wrap.open .lselect-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lselect-option {
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  transition: background var(--transition), color var(--transition);
+}
+
+.lselect-option:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.lselect-option.selected {
+  background: var(--pastel-peach-bg);
+  color: var(--pastel-peach-fg);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .lselect-option.selected {
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 90;
+}
+
+.toast {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--brand-primary);
+  border-radius: 11px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  box-shadow: var(--shadow-md);
+  animation: toastIn 0.2s ease-out;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

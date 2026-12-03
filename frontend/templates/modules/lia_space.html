@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% from "_icons.html" import render_modern_arrow %}
+
+{% block title %}LIA Space · LIFEOS ORBIT{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/lia_space.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="lia-page-head">
+  <div>
+    <h1 style="margin:0;font-size:28px;font-weight:700;">LIA Space</h1>
+    <p style="margin:4px 0 0;color:var(--text-muted);font-size:14.5px;">Your personal AI companion — ask, plan, learn, create and get things done.</p>
+  </div>
+  <a href="/module/predictive-analysis" class="btn btn-secondary btn-sm">Predictive Analysis Sub-module &rarr;</a>
+</div>
+
+<div class="lia-layout">
+  <!-- LEFT CHAT HISTORY SIDEBAR -->
+  <aside class="card lia-sidebar-card">
+    <div class="lia-new-row">
+      <button id="lia-new-chat-btn" type="button" class="lia-new-chat-btn">+ New Chat</button>
+      <button id="lia-quick-new-btn" type="button" class="lia-new-icon-btn" title="Start fresh chat" aria-label="Start fresh chat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+
+    <div class="lia-search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="lia-chat-search" class="lia-search-input" type="search" placeholder="Search chats..." />
+    </div>
+
+    <div id="lia-chat-list" class="lia-chat-groups"></div>
+  </aside>
+
+  <!-- RIGHT CHAT WORKSPACE -->
+  <section class="card lia-main-card">
+    <!-- IDLE / WELCOME STATE -->
+    <div id="lia-welcome" class="lia-welcome">
+      <div class="lia-robot-hero-wrap">
+        <img src="{{ url_for('static', filename='images/lia-robot.jpg') }}" alt="LIA Robot Mascot" class="lia-robot-img" />
+      </div>
+      <h2 style="margin:0;font-size:26px;font-weight:800;">Hi! I'm <span class="lia-gradient-word">LIA</span></h2>
+      <p style="margin:6px auto 0;max-width:460px;font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+        Ask me anything, get explanations, solve problems, generate ideas, summarize documents, or just chat.
+      </p>
+
+      <div class="lia-caps-grid">
+        <div class="lia-cap-card accent-lavender" data-prompt="Explain Machine Learning overfitting in simple words with an example.">
+          <div class="lia-cap-top">
+            <div class="lia-cap-icon module-icon-box">✏️</div>
+            <div>
+              <strong style="font-size:14px;">Explain</strong>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Get simple explanations for any topic.</div>
+            </div>
+          </div>
+          <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+        </div>
+
+        <div class="lia-cap-card accent-sky" data-prompt="Summarize my active goals and uploaded documents into key points.">
+          <div class="lia-cap-top">
+            <div class="lia-cap-icon module-icon-box">📄</div>
+            <div>
+              <strong style="font-size:14px;">Summarize</strong>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Summarize your notes or uploaded documents.</div>
+            </div>
+          </div>
+          <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+        </div>
+
+        <div class="lia-cap-card accent-mint" data-prompt="Explain this Arduino code in simple words:\nvoid setup() { pinMode(13, OUTPUT); }\nvoid loop() { digitalWrite(13, HIGH); delay(1000); digitalWrite(13, LOW); delay(1000); }">
+          <div class="lia-cap-top">
+            <div class="lia-cap-icon module-icon-box">&lt;/&gt;</div>
+            <div>
+              <strong style="font-size:14px;">Code Help</strong>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Write, explain or debug code (Python, R, Arduino, etc.).</div>
+            </div>
+          </div>
+          <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+        </div>
+
+        <div class="lia-cap-card accent-peach" data-prompt="Give me 3 strong portfolio project ideas for a BCA/AI student.">
+          <div class="lia-cap-top">
+            <div class="lia-cap-icon module-icon-box">💡</div>
+            <div>
+              <strong style="font-size:14px;">Get Ideas</strong>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Project ideas, study plan, career guidance and more.</div>
+            </div>
+          </div>
+          <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+        </div>
+
+        <div class="lia-cap-card accent-rose" data-prompt="Create a structured weekly study plan and placement checklist for me.">
+          <div class="lia-cap-top">
+            <div class="lia-cap-icon module-icon-box">✅</div>
+            <div>
+              <strong style="font-size:14px;">Plan &amp; Organize</strong>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Create study plans, to-do lists and schedules.</div>
+            </div>
+          </div>
+          <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+        </div>
+
+        <div class="lia-cap-card accent-sky" data-prompt="Analyze my attached resume or selected document and suggest 3 concrete improvements.">
+          <div class="lia-cap-top">
+            <div class="lia-cap-icon module-icon-box">💬</div>
+            <div>
+              <strong style="font-size:14px;">Just Chat &amp; Resume</strong>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Ask questions, analyze resumes, or brainstorm anything.</div>
+            </div>
+          </div>
+          <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONVERSATION MESSAGES -->
+    <div id="lia-messages" class="lia-messages" style="display:none;"></div>
+
+    <!-- COMPACT FLOATING ROBOT THINKING STATE -->
+    <div id="lia-thinking" class="lia-thinking-stage">
+      <div class="lia-thinking-pill">
+        <img src="{{ url_for('static', filename='images/lia-robot.jpg') }}" alt="LIA" class="lia-mini-bot-avatar" />
+        <span>LIA is thinking...</span>
+      </div>
+      <div class="lia-robot-thinking-card">
+        <img src="{{ url_for('static', filename='images/lia-robot.jpg') }}" alt="LIA Thinking" class="lia-robot-thinking-img" />
+        <div class="lia-thinking-callout">
+          <div style="font-size:13.5px;font-weight:700;">Thinking...</div>
+          <div id="lia-thinking-sub" style="font-size:12px;color:var(--text-muted);">Analyzing your request</div>
+          <div class="thinking-dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM COMPOSER -->
+    <div class="lia-composer">
+      <textarea id="lia-input" class="lia-composer-textarea" rows="2" placeholder="Ask LIA anything..."></textarea>
+      <div class="lia-composer-bar">
+        <div class="lia-tool-pills">
+          <input id="lia-attach-input" type="file" accept=".pdf,.docx,.pptx,.txt,.csv,.py,.js,.html,.json" hidden />
+          <button id="lia-attach-btn" type="button" class="lia-pill-btn">📎 Attach</button>
+          <button id="lia-web-btn" type="button" class="lia-pill-btn">🌐 Web Search</button>
+          <select id="lia-doc-select" class="lia-pill-btn" aria-label="Use Document">
+            <option value="">📄 Use Document</option>
+          </select>
+          <select id="lia-tool-select" class="lia-pill-btn" aria-label="Tools">
+            <option value="">✦ Tools</option>
+            <option value="Resume Analyzer">Resume Analyzer</option>
+            <option value="Code Explainer">Code Explainer</option>
+            <option value="Study Planner">Study Planner</option>
+          </select>
+        </div>
+
+        <button id="lia-send-btn" type="button" class="lia-send-circle" title="Send message" aria-label="Send message">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/lia_space.js') }}"></script>
+{% endblock %}

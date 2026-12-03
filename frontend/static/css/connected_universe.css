@@ -1,0 +1,290 @@
+/* ==========================================================================
+   LIFEOS ORBIT — CONNECTED UNIVERSE MODULE (Orbital Knowledge Graph)
+   ========================================================================== */
+
+.cu-title-grad {
+  background: linear-gradient(90deg, #8b5cf6, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cu-top-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.cu-top-grid > *,
+.cu-bottom-3col > * {
+  min-width: 0;
+}
+
+/* Cosmic Orbital Graph Card */
+.cu-canvas-card {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background:
+    radial-gradient(circle at 48% 50%, rgba(99, 102, 241, 0.16) 0%, var(--pastel-lavender-bg) 52%, var(--bg-surface) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+[data-theme="dark"] .cu-canvas-card {
+  background:
+    radial-gradient(circle at 48% 50%, rgba(79, 70, 229, 0.34) 0%, rgba(17, 24, 52, 0.94) 55%, #070b18 100%);
+  box-shadow: inset 0 0 60px rgba(99, 102, 241, 0.14);
+}
+
+.cu-graph-stage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+}
+
+.cu-zoom-bar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+}
+
+.cu-zoom-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-xs);
+}
+
+.cu-zoom-btn:hover {
+  border-color: var(--brand-primary);
+}
+
+.cu-graph-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cu-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.cu-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cu-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* HTML Orbital Nodes Overlay (positioned cleanly inside % coords) */
+.cu-orb-layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+  transition: transform 0.2s ease;
+}
+
+.cu-center-you {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #818cf8, #4f46e5 60%, #1e1b4b 100%);
+  border: 2.5px solid #60a5fa;
+  box-shadow: 0 0 34px rgba(99, 102, 241, 0.55);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+}
+
+.cu-node-anchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  z-index: 5;
+  transition: transform 0.2s ease;
+}
+
+.cu-node-anchor:hover {
+  transform: translate(-50%, -50%) scale(1.07);
+  z-index: 9;
+}
+
+.cu-node-orb {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  background: var(--bg-surface);
+  border: 2px solid var(--node-color, #8b5cf6);
+  box-shadow: 0 0 20px var(--node-glow, rgba(139, 92, 246, 0.35));
+  flex-shrink: 0;
+}
+
+.cu-node-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--node-color, #8b5cf6);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.cu-node-pill {
+  margin-left: -8px;
+  padding: 5px 12px 5px 14px;
+  border-radius: 0 10px 10px 0;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-xs);
+}
+
+[data-theme="dark"] .cu-node-pill {
+  background: rgba(15, 22, 46, 0.85);
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+/* Key Connections & Cross Links */
+.cu-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.cu-link-row:hover {
+  border-color: var(--brand-primary);
+  transform: translateX(2px);
+}
+
+.cu-link-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+/* Bottom 3-Column Row */
+.cu-bottom-3col {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 1fr;
+  gap: 16px;
+}
+
+/* Explore Connections 2x4 Grid */
+.cu-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cu-explore-tile {
+  padding: 14px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.cu-explore-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+}
+
+.cu-explore-orb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+/* Full Map Modal */
+.cu-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 12, 26, 0.78);
+  backdrop-filter: blur(6px);
+  display: none;
+  place-items: center;
+  z-index: 85;
+  padding: 18px;
+}
+.cu-modal-backdrop.open { display: grid; }
+
+@media (max-width: 1180px) {
+  .cu-top-grid,
+  .cu-bottom-3col { grid-template-columns: 1fr; }
+  .cu-explore-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .cu-graph-stage { height: 320px; }
+  .cu-node-pill { display: none; }
+  .cu-explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

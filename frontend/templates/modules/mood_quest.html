@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% from "_icons.html" import render_modern_arrow %}
+
+{% block title %}Mood Quest · LIFEOS ORBIT{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mood_quest.css') }}" />
+{% endblock %}
+
+{% block content %}
+<!-- Top Hero Banner with LIA Empathy Bubble -->
+<section class="mq-hero">
+  <div class="mq-hero-left">
+    <div class="mq-sun-badge">😊</div>
+    <div>
+      <h1 style="margin:0;font-size:28px;font-weight:800;">Mood <span class="mq-quest-grad">Quest</span></h1>
+      <p style="margin:3px 0 0;font-size:13.5px;color:var(--text-secondary);">Check in. Play. Recharge. Feel better.</p>
+    </div>
+  </div>
+
+  <div class="mq-lia-bubble-wrap">
+    <div class="mq-lia-bubble">
+      <strong>Hey there!</strong> How are you feeling today? Your feelings matter. Let's find your happy space! 💜
+    </div>
+    <img src="{{ url_for('static', filename='images/lia-robot.jpg') }}" alt="LIA Mascot" class="mq-lia-avatar" />
+  </div>
+</section>
+
+<div class="mq-grid">
+  <!-- LEFT MAIN COLUMN -->
+  <div class="mq-stack">
+    <!-- Step 1: How are you feeling right now? -->
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:16.5px;font-weight:700;">How are you feeling right now?</h2>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">Choose a mood or tell me in your own words.</p>
+
+      <div class="mq-moods-row">
+        <button type="button" class="mq-mood-btn" data-mood="Happy"><span class="mq-orb orb-happy">😊</span>Happy</button>
+        <button type="button" class="mq-mood-btn" data-mood="Calm"><span class="mq-orb orb-calm">😌</span>Calm</button>
+        <button type="button" class="mq-mood-btn" data-mood="Tired"><span class="mq-orb orb-tired">😴</span>Tired</button>
+        <button type="button" class="mq-mood-btn" data-mood="Sad"><span class="mq-orb orb-sad">😔</span>Sad</button>
+        <button type="button" class="mq-mood-btn" data-mood="Stressed"><span class="mq-orb orb-stressed">😣</span>Stressed</button>
+        <button type="button" class="mq-mood-btn" data-mood="Anxious"><span class="mq-orb orb-anxious">😟</span>Anxious</button>
+        <button type="button" class="mq-mood-btn" data-mood="Neutral"><span class="mq-orb orb-neutral">😐</span>Neutral</button>
+        <button type="button" class="mq-mood-btn" id="mq-custom-focus-btn" data-mood=""><span class="mq-orb orb-custom">+</span>Custom</button>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="mq-custom-input" class="input-field" style="flex:1;" type="text" placeholder="E.g. I'm feeling low because my study is not going well..." />
+        <button id="mq-checkin-btn" type="button" class="mq-tell-btn">Tell My Mood &rarr;</button>
+      </div>
+
+      <div id="mq-suggestion-box" style="display:none;margin-top:14px;padding:13px 15px;border-radius:12px;background:var(--pastel-lavender-bg);border:1px solid var(--border-color);">
+        <div id="mq-suggestion-msg" style="font-size:13.5px;margin-bottom:10px;"></div>
+        <div id="mq-recommended-chips" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      </div>
+    </div>
+
+    <!-- Step 2: AI Suggestions for You -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;font-size:16px;font-weight:700;">AI Suggestions for You</h2>
+        <button id="mq-refresh-sug-btn" type="button" class="btn btn-ghost btn-sm">↻ New Suggestions</button>
+      </div>
+
+      <div class="mq-suggest-grid">
+        <button type="button" class="mq-suggest-card mq-sug-purple" data-game="Color Connect">
+          <div style="font-size:26px;">🎮</div>
+          <div>
+            <strong style="font-size:13.5px;display:block;">Play a Quick Game</strong>
+            <span style="font-size:11.5px;color:var(--text-secondary);">Refresh your mind in a few minutes.</span>
+          </div>
+          <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+        </button>
+
+        <button type="button" class="mq-suggest-card mq-sug-amber" data-game="Memory Match">
+          <div style="font-size:26px;">🧩</div>
+          <div>
+            <strong style="font-size:13.5px;display:block;">Solve a Puzzle</strong>
+            <span style="font-size:11.5px;color:var(--text-secondary);">Boost focus &amp; clear your thoughts.</span>
+          </div>
+          <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+        </button>
+
+        <button type="button" class="mq-suggest-card mq-sug-green" data-game="Breathe & Glow">
+          <div style="font-size:26px;">🍃</div>
+          <div>
+            <strong style="font-size:13.5px;display:block;">Try a Breathing Exercise</strong>
+            <span style="font-size:11.5px;color:var(--text-secondary);">Calm your mind and reduce stress.</span>
+          </div>
+          <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+        </button>
+
+        <a href="/module/lia-space" class="mq-suggest-card mq-sug-blue">
+          <div style="font-size:26px;">💬</div>
+          <div>
+            <strong style="font-size:13.5px;display:block;">Let's Talk</strong>
+            <span style="font-size:11.5px;color:var(--text-secondary);">Share what's on your mind with LIA.</span>
+          </div>
+          <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Step 3: Recommended for Your Mood / All Games -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;font-size:16px;font-weight:700;">Recommended for Your Mood</h2>
+        <button id="mq-see-more-btn" type="button" class="btn btn-ghost btn-sm">See More Games &rarr;</button>
+      </div>
+
+      <div class="mq-games-row" id="mq-games-grid">
+        <button type="button" class="mq-game-tile" data-game="Color Connect">
+          <div class="mq-game-art" style="background:linear-gradient(135deg,#6366f1,#ec4899);">🎨</div>
+          <div style="padding:10px 12px;">
+            <strong style="font-size:13.5px;">Color Connect</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"><span class="badge badge-brand">Game</span> 5 min</div>
+          </div>
+        </button>
+
+        <button type="button" class="mq-game-tile" data-game="Breathe & Glow">
+          <div class="mq-game-art" style="background:linear-gradient(135deg,#059669,#38bdf8);">🪷</div>
+          <div style="padding:10px 12px;">
+            <strong style="font-size:13.5px;">Breathe &amp; Glow</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"><span class="badge">Relax</span> 3 min</div>
+          </div>
+        </button>
+
+        <button type="button" class="mq-game-tile" data-game="Memory Match">
+          <div class="mq-game-art" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">🐾</div>
+          <div style="padding:10px 12px;">
+            <strong style="font-size:13.5px;">Memory Match</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"><span class="badge">Puzzle</span> 5 min</div>
+          </div>
+        </button>
+
+        <button type="button" class="mq-game-tile" data-game="Word Quest">
+          <div class="mq-game-art" style="background:linear-gradient(135deg,#10b981,#84cc16);">🔤</div>
+          <div style="padding:10px 12px;">
+            <strong style="font-size:13.5px;">Word Quest</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"><span class="badge">Puzzle</span> 5 min</div>
+          </div>
+        </button>
+
+        <button type="button" class="mq-game-tile" data-game="Zen Garden">
+          <div class="mq-game-art" style="background:linear-gradient(135deg,#14b8a6,#6366f1);">🪴</div>
+          <div style="padding:10px 12px;">
+            <strong style="font-size:13.5px;">Zen Garden</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"><span class="badge">Relax</span> 5 min</div>
+          </div>
+        </button>
+
+        <button type="button" class="mq-game-tile" data-game="Number Puzzle">
+          <div class="mq-game-art" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6);">🔢</div>
+          <div style="padding:10px 12px;">
+            <strong style="font-size:13.5px;">Number Puzzle</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"><span class="badge">Puzzle</span> 5 min</div>
+          </div>
+        </button>
+
+        <button type="button" class="mq-game-tile extra-game" style="display:none;" data-game="Focus Reflex">
+          <div class="mq-game-art" style="background:linear-gradient(135deg,#ec4899,#6366f1);">🎯</div>
+          <div style="padding:10px 12px;">
+            <strong style="font-size:13.5px;">Focus Reflex</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"><span class="badge">Speed</span> 30 sec</div>
+          </div>
+        </button>
+
+        <button type="button" class="mq-game-tile extra-game" style="display:none;" data-game="Math Sprint">
+          <div class="mq-game-art" style="background:linear-gradient(135deg,#f59e0b,#10b981);">⚡</div>
+          <div style="padding:10px 12px;">
+            <strong style="font-size:13.5px;">Quick Math Sprint</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"><span class="badge">Brain</span> 30 sec</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Quote Bar -->
+    <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <span id="mq-quote-text" style="font-size:13px;color:var(--text-secondary);">💡 A small break can bring a big change. Your mood matters! 💜</span>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button id="mq-quote-prev" type="button" class="btn btn-ghost btn-sm">&lt;</button>
+        <span id="mq-quote-idx" style="font-size:12px;color:var(--text-muted);">1/5</span>
+        <button id="mq-quote-next" type="button" class="btn btn-ghost btn-sm">&gt;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT ANALYTICS & QUICK ACTIONS COLUMN -->
+  <div class="mq-stack">
+    <!-- Today's Mood Donut -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:16px;font-weight:700;">Today's Mood</h2>
+        <span class="badge">Live</span>
+      </div>
+
+      <div class="mq-donut-split">
+        <div class="mq-donut-ring">
+          <div class="mq-donut-inner">
+            <div id="mq-latest-emoji" style="font-size:24px;">🙂</div>
+            <div id="mq-latest-mood" style="font-size:12.5px;font-weight:700;">Not checked</div>
+            <div style="font-size:10px;color:var(--text-muted);">Right now</div>
+          </div>
+        </div>
+        <div id="mq-counts-list" style="flex:1;display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+    </div>
+
+    <!-- Mood Trend (This Week) -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:16px;font-weight:700;">Mood Trend (Recent)</h2>
+        <span class="badge">Check-ins</span>
+      </div>
+      <div id="mq-trend-chart" style="padding:8px 0;"></div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;font-size:16px;font-weight:700;">Quick Actions</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="mq-quick-action-btn" data-game="Color Connect">
+          <div><strong style="font-size:13px;display:block;">🎮 Mini Games</strong><span style="font-size:11.5px;color:var(--text-muted);">Fun games to refresh you.</span></div>
+          <span>&rsaquo;</span>
+        </button>
+        <button type="button" class="mq-quick-action-btn" data-game="Memory Match">
+          <div><strong style="font-size:13px;display:block;">🧩 Brain Puzzles</strong><span style="font-size:11.5px;color:var(--text-muted);">Challenge your mind.</span></div>
+          <span>&rsaquo;</span>
+        </button>
+        <button type="button" class="mq-quick-action-btn" data-game="Breathe & Glow">
+          <div><strong style="font-size:13px;display:block;">🎵 Breathing &amp; Calm</strong><span style="font-size:11.5px;color:var(--text-muted);">Guided 4-4-4 reset.</span></div>
+          <span>&rsaquo;</span>
+        </button>
+        <button type="button" class="mq-quick-action-btn" data-game="Gratitude Journal">
+          <div><strong style="font-size:13px;display:block;">📓 Gratitude Journal</strong><span style="font-size:11.5px;color:var(--text-muted);">Write 3 good things today.</span></div>
+          <span>&rsaquo;</span>
+        </button>
+        <button type="button" class="mq-quick-action-btn" data-game="Positive Affirmations">
+          <div><strong style="font-size:13px;display:block;">💗 Positive Affirmations</strong><span style="font-size:11.5px;color:var(--text-muted);">Boost your confidence.</span></div>
+          <span>&rsaquo;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Playable Mini-Game / Reset Modal -->
+<div id="mq-modal-backdrop" class="mq-modal-backdrop">
+  <div class="mq-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 id="mq-modal-title" style="margin:0;font-size:18px;font-weight:700;">Activity</h3>
+      <button id="mq-modal-close" type="button" class="btn btn-secondary btn-sm">Close</button>
+    </div>
+    <div id="mq-modal-body"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/mood_quest.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% from "_icons.html" import render_modern_arrow %}
+
+{% block title %}Document Intelligence · LIFEOS ORBIT{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/document_intelligence.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="doc-header">
+  <h1 class="doc-title">Document Intelligence</h1>
+  <p class="doc-subtitle">Upload, understand, and work with your documents — faster and smarter.</p>
+</div>
+
+<!-- Top 5 Action Tool Cards -->
+<section class="doc-tools-grid" aria-label="Document Intelligence Tools">
+  <button type="button" class="doc-tool-card accent-lavender" data-tool="summary">
+    <div class="doc-tool-row">
+      <div class="doc-tool-icon module-icon-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+      </div>
+      <div>
+        <h2 class="doc-tool-name">Smart Summary</h2>
+        <p class="doc-tool-desc">Get concise summaries in seconds.</p>
+      </div>
+    </div>
+    <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+  </button>
+
+  <button type="button" class="doc-tool-card accent-sky" data-tool="extract">
+    <div class="doc-tool-row">
+      <div class="doc-tool-icon module-icon-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div>
+        <h2 class="doc-tool-name">Extract Information</h2>
+        <p class="doc-tool-desc">Pull key points, names, dates, data, etc.</p>
+      </div>
+    </div>
+    <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+  </button>
+
+  <button type="button" class="doc-tool-card accent-mint" data-tool="ask">
+    <div class="doc-tool-row">
+      <div class="doc-tool-icon module-icon-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div>
+        <h2 class="doc-tool-name">Ask Document</h2>
+        <p class="doc-tool-desc">Chat with your document and get answers.</p>
+      </div>
+    </div>
+    <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+  </button>
+
+  <button type="button" class="doc-tool-card accent-rose" data-tool="translate">
+    <div class="doc-tool-row">
+      <div class="doc-tool-icon module-icon-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+      </div>
+      <div>
+        <h2 class="doc-tool-name">Translate</h2>
+        <p class="doc-tool-desc">Convert content to any language.</p>
+      </div>
+    </div>
+    <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+  </button>
+
+  <button type="button" class="doc-tool-card accent-peach" data-tool="notes">
+    <div class="doc-tool-row">
+      <div class="doc-tool-icon module-icon-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      </div>
+      <div>
+        <h2 class="doc-tool-name">Convert to Notes</h2>
+        <p class="doc-tool-desc">Turn content into clean, structured notes.</p>
+      </div>
+    </div>
+    <span style="align-self:flex-end;">{{ render_modern_arrow(13) }}</span>
+  </button>
+</section>
+
+<!-- Upload Your Document Dropzone -->
+<section id="doc-upload-zone" class="doc-upload-zone">
+  <div class="upload-cloud-badge">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 16V7"/><polyline points="8 11 12 7 16 11"/><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/>
+    </svg>
+  </div>
+  <h2 class="upload-title">Upload Your Document</h2>
+  <p class="upload-sub">Drag &amp; drop files here or click to upload</p>
+  <input id="doc-file-input" type="file" multiple accept=".pdf,.docx,.pptx,.txt,.csv,.jpg,.jpeg,.png" hidden />
+  <button id="doc-upload-btn" type="button" class="btn btn-primary">+ Upload Files</button>
+  <p class="upload-formats">Supports PDF, DOCX, PPTX, TXT, CSV, JPG, PNG (Max 50MB)</p>
+</section>
+
+<!-- Bottom Two-Column Split -->
+<section class="doc-workspace-grid">
+  <!-- Left: My Documents -->
+  <div class="doc-panel">
+    <div class="doc-list-toolbar">
+      <h2 class="doc-list-heading">My Documents</h2>
+
+      <div class="doc-search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="doc-search-input" class="doc-search-input" type="search" placeholder="Search documents..." />
+      </div>
+
+      <div class="view-toggle-group" role="group" aria-label="View mode">
+        <button id="view-grid-btn" type="button" class="view-toggle-btn" title="Grid view">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+        <button id="view-list-btn" type="button" class="view-toggle-btn active" title="List view">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+      </div>
+
+      <select id="doc-type-filter" class="doc-filter-select" aria-label="Filter files">
+        <option value="all">All Files</option>
+        <option value="pdf">PDF</option>
+        <option value="docx">DOCX</option>
+        <option value="pptx">PPTX</option>
+        <option value="txt">TXT</option>
+        <option value="csv">CSV</option>
+        <option value="images">Images</option>
+      </select>
+    </div>
+
+    <div id="doc-list-container" class="doc-items-container"></div>
+  </div>
+
+  <!-- Right: Preview & Intelligence Workspace -->
+  <div class="doc-panel">
+    <div id="doc-empty-state" class="doc-empty-workspace">
+      <svg width="110" height="86" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+        <rect x="20" y="18" width="44" height="56" rx="6" fill="#EEF0FF"/>
+        <rect x="40" y="10" width="44" height="58" rx="6" fill="#E0E4FF"/>
+        <line x1="48" y1="24" x2="74" y2="24" stroke="#8B83F8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="48" y1="34" x2="74" y2="34" stroke="#A59FF9" stroke-width="3" stroke-linecap="round"/>
+        <line x1="48" y1="44" x2="66" y2="44" stroke="#A59FF9" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="78" cy="56" r="16" fill="#FFFFFF" stroke="#5B4EF6" stroke-width="4"/>
+        <line x1="90" y1="68" x2="102" y2="80" stroke="#5B4EF6" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <h3 style="margin:12px 0 4px;font-size:18px;font-weight:700;">Select a document</h3>
+      <p style="margin:0;font-size:13.5px;color:var(--text-muted);max-width:340px;">
+        Choose a file from the left to view, summarize, extract information, or ask questions.
+      </p>
+
+      <div class="doc-tip-box">
+        <span style="color:var(--brand-primary);flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+        </span>
+        <div style="font-size:13px;color:var(--text-secondary);">
+          <strong style="display:block;color:var(--text-primary);margin-bottom:2px;">Tip</strong>
+          You can upload PDFs, Word files, PPTs, images or text files. Use the tools above to work with your document instantly.
+        </div>
+      </div>
+    </div>
+
+    <div id="doc-active-workspace" class="doc-active-workspace" style="display:none;">
+      <div class="doc-active-header">
+        <div>
+          <div id="active-doc-title" style="font-size:16px;font-weight:700;"></div>
+          <div id="active-doc-meta" style="font-size:12px;color:var(--text-muted);"></div>
+        </div>
+        <button id="copy-output-btn" type="button" class="btn btn-secondary btn-sm">Copy Output</button>
+      </div>
+
+      <div class="doc-tabs" role="tablist">
+        <button type="button" class="doc-tab-btn active" data-tab="preview">Preview</button>
+        <button type="button" class="doc-tab-btn" data-tab="summary">Smart Summary</button>
+        <button type="button" class="doc-tab-btn" data-tab="extract">Extract Info</button>
+        <button type="button" class="doc-tab-btn" data-tab="ask">Ask Document</button>
+        <button type="button" class="doc-tab-btn" data-tab="translate">Translate</button>
+        <button type="button" class="doc-tab-btn" data-tab="notes">Notes</button>
+      </div>
+
+      <div id="ask-controls" class="doc-action-bar" style="display:none;">
+        <input id="ask-question-input" class="input-field" style="flex:1;height:38px;" type="text" placeholder="Ask a question about this document..." />
+        <button id="ask-submit-btn" type="button" class="btn btn-primary btn-sm" style="height:38px;">Ask</button>
+      </div>
+
+      <div id="translate-controls" class="doc-action-bar" style="display:none;">
+        <select id="translate-lang-select" class="doc-filter-select" style="height:38px;">
+          <option value="Hindi">Hindi</option>
+          <option value="Spanish">Spanish</option>
+          <option value="French">French</option>
+          <option value="German">German</option>
+          <option value="Japanese">Japanese</option>
+        </select>
+        <button id="translate-submit-btn" type="button" class="btn btn-primary btn-sm" style="height:38px;">Translate</button>
+      </div>
+
+      <div id="doc-output-title" style="font-size:13px;font-weight:700;color:var(--brand-primary);"></div>
+      <div id="doc-output-box" class="doc-output-box"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/document_intelligence.js') }}"></script>
+{% endblock %}

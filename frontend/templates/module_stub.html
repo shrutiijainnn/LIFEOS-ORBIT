@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_icons.html" import render_icon %}
+
+{% block title %}{{ module.name }} · LIFEOS ORBIT{% endblock %}
+
+{% block content %}
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;">
+  <div>
+    <h1 style="margin:0;font-size:26px;font-weight:700;">{{ module.name }}</h1>
+    <p style="margin:6px 0 0;color:var(--text-muted);font-size:14.5px;">{{ module.description }}</p>
+  </div>
+  <a href="{{ url_for('core.home') }}" class="btn btn-secondary">&larr; Back to Home</a>
+</div>
+
+<div class="card">
+  <div class="empty-state">
+    <div class="module-icon-box accent-{{ module.accent }}" style="width:52px;height:52px;border-radius:14px;display:inline-grid;place-items:center;margin-bottom:8px;">
+      {{ render_icon(module.icon, 24) }}
+    </div>
+    <div class="empty-state-title">{{ module.name }} — Ready for Phase 2 Implementation</div>
+    <p class="empty-state-desc">
+      This module is already wired into the Global LIFEOS Shell, navigation, and search.
+      Its dedicated UI and backend endpoints will be plugged into this viewport next.
+    </p>
+    <div style="margin-top:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+      <span class="badge badge-brand">Route: {{ module.route }}</span>
+      <span class="badge">Status: {{ module.status_label }}</span>
+    </div>
+  </div>
+</div>
+{% endblock %}

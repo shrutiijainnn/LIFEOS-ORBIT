@@ -1,0 +1,31 @@
+study_hours,sleep_hours,attendance_pct,practice_tests,study_mode,exam_score
+1.5,5.5,64,1,Light Review,42.5
+2.0,6.0,68,1,Light Review,47.0
+2.5,6.2,72,2,Pomodoro,53.5
+3.0,6.5,75,2,Pomodoro,58.0
+3.2,7.0,78,3,Pomodoro,62.5
+3.5,6.8,80,3,Deep Focus,66.0
+4.0,7.2,82,3,Pomodoro,70.5
+4.2,7.0,85,4,Deep Focus,74.0
+4.5,7.5,86,4,Deep Focus,77.5
+5.0,7.4,88,5,Deep Focus,82.0
+5.2,7.8,90,5,Deep Focus,85.0
+5.5,7.5,91,6,Deep Focus,87.5
+6.0,7.6,93,6,Deep Focus,91.0
+6.2,8.0,95,7,Deep Focus,94.0
+6.8,7.8,96,7,Deep Focus,96.5
+1.8,5.8,65,0,Light Review,44.0
+2.2,6.5,70,1,Light Review,50.5
+2.8,6.0,73,2,Pomodoro,55.0
+3.4,7.1,79,3,Pomodoro,64.5
+3.8,6.9,81,4,Deep Focus,69.5
+4.4,7.3,84,4,Pomodoro,75.0
+4.8,7.6,87,5,Deep Focus,80.0
+5.1,7.2,89,5,Pomodoro,82.5
+5.7,7.9,92,6,Deep Focus,89.0
+6.4,7.7,94,7,Deep Focus,93.5
+2.6,6.4,74,2,Pomodoro,56.0
+3.6,7.0,82,3,Deep Focus,67.5
+4.6,7.4,86,5,Deep Focus,79.0
+5.4,7.6,90,6,Deep Focus,86.5
+6.6,8.0,96,7,Deep Focus,95.5

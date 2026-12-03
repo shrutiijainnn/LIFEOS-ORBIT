@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block title %}Focus Bloom · LIFEOS ORBIT{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/focus_bloom.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="fb-hero">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="module-icon-box accent-mint" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;">🌱</div>
+    <div>
+      <h1 style="margin:0;font-size:28px;font-weight:800;">Focus <span class="fb-bloom-grad">Bloom</span></h1>
+      <p style="margin:3px 0 0;color:var(--text-muted);font-size:13.5px;">Stay focused. Small steps grow big things.</p>
+    </div>
+  </div>
+
+  <div class="fb-lia-tip">
+    <div class="fb-lia-bubble">
+      “You can do this! Every minute of focus grows a better you.” ✨
+    </div>
+    <img src="{{ url_for('static', filename='images/lia-robot.jpg') }}" alt="LIA" class="fb-lia-img" />
+  </div>
+</div>
+
+<div class="fb-layout">
+  <!-- COZY SCENIC ARENA (Left Controls + Center Living Orb) -->
+  <section class="fb-scenic-arena">
+    <div class="fb-arena-inner">
+      <!-- Left Floating Controls -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="fb-glass-panel">
+          <div style="font-size:11.5px;font-weight:600;color:var(--text-muted);margin-bottom:5px;">Current Task</div>
+          <input id="fb-task-input" class="input-field" style="height:36px;" type="text" value="Study Session" placeholder="What are you focusing on?" />
+          <div style="margin-top:10px;">
+            <label style="font-size:11.5px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px;">Duration</label>
+            <select id="fb-duration-select" class="input-field">
+              <option value="15">15 minutes</option>
+              <option value="25">25 minutes</option>
+              <option value="30" selected>30 minutes</option>
+              <option value="45">45 minutes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fb-glass-panel">
+          <button type="button" class="fb-mode-btn active" data-mode="Focus Timer">⏱️ Focus Timer</button>
+          <button type="button" class="fb-mode-btn" data-mode="Deep Focus">🌱 Deep Focus</button>
+          <button type="button" class="fb-mode-btn" data-mode="Ambient Sound">🎵 Ambient Sound</button>
+          <button type="button" class="fb-mode-btn" data-mode="White Noise">〰️ White Noise</button>
+        </div>
+      </div>
+
+      <!-- Center Glowing Living Seed / Plant Orb -->
+      <div class="fb-center-stage">
+        <div class="fb-quote-float">“Discipline today creates a brighter tomorrow.” 🌱</div>
+
+        <div class="fb-ring-wrap">
+          <svg class="fb-ring-svg" width="236" height="236" viewBox="0 0 240 240">
+            <defs>
+              <linearGradient id="fbRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#34d399"/><stop offset="50%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="120" r="108" stroke="rgba(148,163,184,0.28)" stroke-width="6" fill="none" />
+            <circle id="fb-progress-circle" cx="120" cy="120" r="108" stroke="url(#fbRingGrad)" stroke-width="7" fill="none"
+              stroke-linecap="round" stroke-dasharray="679" stroke-dashoffset="679" />
+          </svg>
+
+          <!-- ONE SINGLE LIVING SEED/PLANT SVG -->
+          <svg id="fb-plant-svg" width="166" height="166" viewBox="0 0 160 160" aria-label="Growing Plant">
+            <defs>
+              <radialGradient id="soilGrad" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#78350f"/><stop offset="100%" stop-color="#292524"/></radialGradient>
+              <radialGradient id="seedGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></radialGradient>
+              <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="50%" stop-color="#22c55e"/><stop offset="100%" stop-color="#065f46"/></linearGradient>
+            </defs>
+            <!-- Ambient firefly dots -->
+            <circle cx="38" cy="64" r="2.2" fill="#fde047" opacity="0.8"/>
+            <circle cx="124" cy="54" r="2.5" fill="#fde047" opacity="0.7"/>
+            <circle cx="116" cy="96" r="1.8" fill="#a7f3d0" opacity="0.75"/>
+            <!-- Floating soil bowl/mound -->
+            <ellipse cx="80" cy="128" rx="54" ry="12" fill="url(#soilGrad)"/>
+            <ellipse cx="80" cy="124" rx="46" ry="8" fill="#14532d" opacity="0.55"/>
+            <!-- Seed -->
+            <ellipse id="plant-seed" cx="80" cy="119" rx="11" ry="9" fill="url(#seedGrad)"/>
+            <!-- Stem (single continuous growth) -->
+            <path id="plant-stem" d="M80 119 Q77 90 80 50" stroke="#22c55e" stroke-width="5" stroke-linecap="round" fill="none"
+                  style="transform-origin:80px 119px;transform:scaleY(0.06);transition:transform 0.4s ease;"/>
+            <!-- Left & Right Leaves -->
+            <path id="plant-leaf-l" d="M80 92 C58 84 49 70 60 63 C70 57 77 75 80 92 Z" fill="url(#leafGrad)"
+                  style="transform-origin:80px 92px;transform:scale(0);transition:transform 0.4s ease;"/>
+            <path id="plant-leaf-r" d="M80 82 C102 74 111 60 100 53 C90 47 83 65 80 82 Z" fill="url(#leafGrad)"
+                  style="transform-origin:80px 82px;transform:scale(0);transition:transform 0.4s ease;"/>
+            <!-- Crown Bloom -->
+            <g id="plant-bloom" style="transform-origin:80px 50px;transform:scale(0);transition:transform 0.5s ease;">
+              <circle cx="80" cy="42" r="14" fill="#c084fc" opacity="0.9"/>
+              <circle cx="80" cy="42" r="6.5" fill="#fde047"/>
+            </g>
+          </svg>
+        </div>
+
+        <div id="fb-timer-display" class="fb-timer-readout">00:00</div>
+        <div id="fb-target-display" style="font-size:13px;color:var(--text-muted);">of 30:00</div>
+
+        <div class="fb-linear-bar"><div id="fb-linear-fill" class="fb-linear-fill"></div></div>
+
+        <div class="fb-controls">
+          <div style="text-align:center;">
+            <button id="fb-restart-btn" type="button" class="fb-ctrl-circle" title="Restart">↻</button>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Restart</div>
+          </div>
+          <div style="text-align:center;">
+            <button id="fb-start-btn" type="button" class="fb-play-btn" title="Start / Pause">
+              <svg id="fb-play-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+            <div id="fb-start-label" style="font-size:11px;font-weight:700;margin-top:4px;">Start</div>
+          </div>
+          <div style="text-align:center;">
+            <button id="fb-end-btn" type="button" class="fb-ctrl-circle" title="End & Save">⏹</button>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">End</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fb-bottom-quote">
+      <span id="fb-quote-text">💡 “A focused mind can do amazing things.”</span>
+      <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+        <button id="fb-q-prev" type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;">&lt;</button>
+        <span id="fb-q-idx" style="font-size:11.5px;color:var(--text-muted);">1/5</span>
+        <button id="fb-q-next" type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;">&gt;</button>
+      </div>
+    </div>
+
+    <div id="fb-completion-card" style="display:none;padding:14px;border-radius:12px;background:var(--pastel-mint-bg);border:1px solid var(--border-color);">
+      <strong style="display:block;margin-bottom:6px;">Focus Session Completed</strong>
+      <div id="fb-completion-details" style="font-size:13px;color:var(--text-secondary);line-height:1.6;"></div>
+    </div>
+  </section>
+
+  <!-- RIGHT ANALYTICS & TASKS COLUMN -->
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span style="font-size:15px;font-weight:700;">Session Progress</span>
+        <button id="fb-view-history-btn" type="button" class="btn btn-ghost btn-sm" style="color:var(--brand-primary);">View History &rarr;</button>
+      </div>
+      <div class="fb-progress-split">
+        <div class="fb-mini-ring">
+          <svg width="102" height="102" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="44" stroke="var(--border-color)" stroke-width="7" fill="none"/>
+            <circle id="fb-mini-circle" cx="52" cy="52" r="44" stroke="#10b981" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="276"/>
+          </svg>
+          <div style="text-align:center;">
+            <div style="font-size:14px;">🌱</div>
+            <div id="fb-pct-val" style="font-size:18px;font-weight:800;">0%</div>
+            <div id="fb-mini-target" style="font-size:10px;color:var(--text-muted);">of 30 min</div>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:7px;width:100%;">
+          <div class="fb-stat-tile"><span>🟢 Focused Time</span><strong id="fb-focused-val">0 min</strong></div>
+          <div class="fb-stat-tile"><span>🔴 Interruptions</span><strong id="fb-interrupt-val">0</strong></div>
+          <div class="fb-stat-tile"><span>🌿 Growth Status</span><strong id="fb-stage-val">Seed</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:15px;font-weight:700;">Today's Focus Tasks</span>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input id="fb-new-task-input" class="input-field" style="height:36px;" type="text" placeholder="Add focus task..." />
+        <button id="fb-add-task-btn" type="button" class="btn btn-primary btn-sm">+ Add</button>
+      </div>
+      <div id="fb-tasks-list" style="display:flex;flex-direction:column;gap:6px;font-size:13px;"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:15px;font-weight:700;margin-bottom:10px;">Focus Insights</div>
+      <div class="fb-insights-2x2">
+        <div class="fb-ins-tile"><div style="font-size:11px;color:var(--text-muted);">⏱️ Total Focused</div><div id="ins-mins" style="font-size:17px;font-weight:800;margin-top:2px;">0 min</div></div>
+        <div class="fb-ins-tile"><div style="font-size:11px;color:var(--text-muted);">🎯 Total Sessions</div><div id="ins-sessions" style="font-size:17px;font-weight:800;margin-top:2px;">0</div></div>
+        <div class="fb-ins-tile"><div style="font-size:11px;color:var(--text-muted);">⭐ Avg. Quality</div><div id="ins-quality" style="font-size:17px;font-weight:800;margin-top:2px;">0%</div></div>
+        <div class="fb-ins-tile"><div style="font-size:11px;color:var(--text-muted);">🌱 Total Growth</div><div id="ins-growth" style="font-size:17px;font-weight:800;margin-top:2px;">0</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Session History Modal -->
+<div id="fb-history-modal" class="fb-modal-backdrop">
+  <div class="card" style="width:min(540px,100%);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;font-size:17px;font-weight:700;">Focus Session History</h2>
+      <button id="fb-history-close" type="button" class="btn btn-secondary btn-sm">Close</button>
+    </div>
+    <div id="fb-history-rows" style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;font-size:13px;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/focus_bloom.js') }}"></script>
+{% endblock %}

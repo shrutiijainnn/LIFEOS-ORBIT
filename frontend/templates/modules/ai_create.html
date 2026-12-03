@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}AI Create · LIFEOS ORBIT{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ai_create.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="ac-top-row">
+  <div>
+    <h1 style="margin:0;font-size:28px;font-weight:700;">AI Create</h1>
+    <p style="margin:4px 0 0;color:var(--text-muted);font-size:14.5px;">Turn your ideas into stunning content — images, graphics, storyboards, and written outputs.</p>
+  </div>
+
+  <div class="ac-lia-banner">
+    <div style="font-size:13px;color:var(--text-secondary);">
+      <strong style="color:var(--text-primary);display:block;">Describe your idea...</strong>
+      I'll bring it to life!
+    </div>
+    <div class="lia-mini-avatar" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#5b4ef6,#8b5cf6);color:#fff;display:grid;place-items:center;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="ac-tabs" role="tablist">
+  <button type="button" class="ac-tab-btn active" data-tab="create">Create</button>
+  <button type="button" class="ac-tab-btn" data-tab="my-creations">My Creations</button>
+  <button type="button" class="ac-tab-btn" data-tab="templates">Templates</button>
+  <button type="button" class="ac-tab-btn" data-tab="inspiration">Inspiration</button>
+</div>
+
+<!-- CREATE TAB VIEW -->
+<div id="ac-view-create">
+  <!-- 6 Tool Cards -->
+  <div class="ac-tools-6">
+    <button type="button" class="ac-tool-card accent-lavender active" data-type="image" data-cat="Generate Image">
+      <div class="ac-tool-icon module-icon-box">🖼️</div>
+      <div>
+        <strong style="font-size:13.5px;">Generate Image</strong>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Create artwork &amp; illustrations</div>
+      </div>
+    </button>
+
+    <button type="button" class="ac-tool-card accent-sky" data-type="video" data-cat="Video Storyboard">
+      <div class="ac-tool-icon module-icon-box">🎬</div>
+      <div>
+        <strong style="font-size:13.5px;">Generate Video</strong>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Scene-by-scene storyboard</div>
+      </div>
+    </button>
+
+    <button type="button" class="ac-tool-card accent-rose" data-type="graphic" data-cat="Design / Graphics">
+      <div class="ac-tool-icon module-icon-box">🎨</div>
+      <div>
+        <strong style="font-size:13.5px;">Design / Graphics</strong>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Posters, thumbnails &amp; logos</div>
+      </div>
+    </button>
+
+    <button type="button" class="ac-tool-card accent-peach" data-type="content" data-cat="Write Content">
+      <div class="ac-tool-icon module-icon-box">📝</div>
+      <div>
+        <strong style="font-size:13.5px;">Write Content</strong>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Study plans, blogs &amp; emails</div>
+      </div>
+    </button>
+
+    <button type="button" class="ac-tool-card accent-mint" data-type="image" data-cat="Edit / Enhance">
+      <div class="ac-tool-icon module-icon-box">✨</div>
+      <div>
+        <strong style="font-size:13.5px;">Edit / Enhance</strong>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Refine details &amp; style</div>
+      </div>
+    </button>
+
+    <button type="button" class="ac-tool-card accent-indigo" id="ac-more-tools-btn" data-type="content" data-cat="More Tools">
+      <div class="ac-tool-icon module-icon-box">⊞</div>
+      <div>
+        <strong style="font-size:13.5px;">More Tools</strong>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Explore all templates</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Composer + Quick Templates -->
+  <div class="ac-main-split">
+    <div class="card ac-composer-card">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h2 style="margin:0;font-size:16px;font-weight:700;">Describe what you want to create</h2>
+          <span id="ac-selected-badge" class="badge badge-brand">Generate Image</span>
+        </div>
+        <textarea id="ac-prompt" class="ac-prompt-box" placeholder="E.g. A peaceful anime-style girl studying at a cozy desk with warm lighting, books, plants and a cat..."></textarea>
+      </div>
+
+      <div class="ac-controls-bar">
+        <div class="ac-controls-left">
+          <input id="ac-ref-input" type="file" accept="image/*" hidden />
+          <button id="ac-add-img-btn" type="button" class="btn btn-secondary btn-sm">Add Image <span style="opacity:0.65;">(Optional)</span></button>
+          <select id="ac-style-select" class="ac-chip-select">
+            <option value="Anime Cozy">Style: Anime Cozy</option>
+            <option value="Modern Minimal">Style: Modern Minimal</option>
+            <option value="Cosmic Sci-Fi">Style: Cosmic Sci-Fi</option>
+            <option value="Vibrant Poster">Style: Vibrant Poster</option>
+            <option value="Professional">Style: Professional</option>
+          </select>
+          <select id="ac-ratio-select" class="ac-chip-select">
+            <option value="16:9">Ratio: 16:9</option>
+            <option value="1:1">Ratio: 1:1</option>
+            <option value="9:16">Ratio: 9:16</option>
+            <option value="4:3">Ratio: 4:3</option>
+          </select>
+        </div>
+
+        <button id="ac-generate-btn" type="button" class="btn btn-primary">Generate</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;font-size:16px;font-weight:700;">Quick Templates</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="ac-view-tpls-btn">View All &rarr;</button>
+      </div>
+
+      <div class="ac-templates-grid">
+        <button type="button" class="ac-tpl-tile" data-tpl-type="image" data-tpl-cat="Generate Image" data-tpl-style="Anime Cozy" data-tpl-prompt="A peaceful anime-style girl studying at a cozy wooden desk by a warm sunset window with books, plants, and a sleeping cat">
+          <div class="ac-tpl-thumb" style="background:linear-gradient(135deg,#f59e0b,#db2777);">Desk</div>
+          <div class="ac-tpl-label">Study Scene</div>
+        </button>
+        <button type="button" class="ac-tpl-tile" data-tpl-type="image" data-tpl-cat="Generate Image" data-tpl-style="Modern Minimal" data-tpl-prompt="Serene mountain lake at sunrise with pine forests and glowing mist">
+          <div class="ac-tpl-thumb" style="background:linear-gradient(135deg,#0ea5e9,#10b981);">Nature</div>
+          <div class="ac-tpl-label">Nature / Scenery</div>
+        </button>
+        <button type="button" class="ac-tpl-tile" data-tpl-type="image" data-tpl-cat="Generate Image" data-tpl-style="Anime Cozy" data-tpl-prompt="Warm anime portrait of a student smiling with headphones in a sunlit library">
+          <div class="ac-tpl-thumb" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);">Anime</div>
+          <div class="ac-tpl-label">Anime / Cartoon</div>
+        </button>
+        <button type="button" class="ac-tpl-tile" data-tpl-type="graphic" data-tpl-cat="Design / Graphics" data-tpl-style="Modern Minimal" data-tpl-prompt="Minimal luxury glass perfume bottle showcase on soft warm pedestal">
+          <div class="ac-tpl-thumb" style="background:linear-gradient(135deg,#fb7185,#fbbf24);">Product</div>
+          <div class="ac-tpl-label">Product Design</div>
+        </button>
+        <button type="button" class="ac-tpl-tile" data-tpl-type="graphic" data-tpl-cat="Design / Graphics" data-tpl-style="Vibrant Poster" data-tpl-prompt="Bold YouTube thumbnail graphic for Python Machine Learning Tutorial in 15 Minutes">
+          <div class="ac-tpl-thumb" style="background:linear-gradient(135deg,#ef4444,#7c3aed);">Thumb</div>
+          <div class="ac-tpl-label">YouTube Thumb</div>
+        </button>
+        <button type="button" class="ac-tpl-tile" data-tpl-type="graphic" data-tpl-cat="Design / Graphics" data-tpl-style="Vibrant Poster" data-tpl-prompt="Typography motivational poster saying DISCIPLINE CREATES FREEDOM with cosmic purple glow">
+          <div class="ac-tpl-thumb" style="background:linear-gradient(135deg,#111827,#4f46e5);">Poster</div>
+          <div class="ac-tpl-label">Motivational Poster</div>
+        </button>
+        <button type="button" class="ac-tpl-tile" data-tpl-type="content" data-tpl-cat="Write Content" data-tpl-style="Professional" data-tpl-prompt="Write a concise 7-day Machine Learning & Python placement study plan with daily milestones">
+          <div class="ac-tpl-thumb" style="background:linear-gradient(135deg,#14b8a6,#2563eb);">Plan</div>
+          <div class="ac-tpl-label">Study Plan</div>
+        </button>
+        <button type="button" class="ac-tpl-tile" data-tpl-type="graphic" data-tpl-cat="Design / Graphics" data-tpl-style="Modern Minimal" data-tpl-prompt="Modern gradient geometric orbit logo icon for LIFEOS AI platform">
+          <div class="ac-tpl-thumb" style="background:linear-gradient(135deg,#6366f1,#06b6d4);">Logo</div>
+          <div class="ac-tpl-label">Logo Design</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Generation Progress & Output Preview -->
+  <div id="ac-result-card" class="card ac-result-card" style="display:none;">
+    <div class="ac-progress-header">
+      <div>
+        <strong id="ac-status-title" style="font-size:15.5px;">Generating your creation...</strong>
+        <div id="ac-status-sub" style="font-size:12.5px;color:var(--text-muted);">LIA is creating it for you.</div>
+      </div>
+      <div class="ac-steps-line">
+        <div class="ac-step-node" id="step-1"><span class="ac-step-dot">1</span>Understanding</div>
+        <div class="ac-step-node" id="step-2"><span class="ac-step-dot">2</span>Generating</div>
+        <div class="ac-step-node" id="step-3"><span class="ac-step-dot">3</span>Adding details</div>
+        <div class="ac-step-node" id="step-4"><span class="ac-step-dot">4</span>Finalizing</div>
+      </div>
+    </div>
+
+    <div id="ac-preview-frame" class="ac-preview-frame"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;">
+      <div style="font-size:12.5px;color:var(--text-muted);">
+        Tip: You can describe changes anytime, download your creation, or enhance it.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="ac-fav-btn" type="button" class="btn btn-secondary btn-sm">☆ Favorite</button>
+        <a id="ac-download-btn" href="#" class="btn btn-secondary btn-sm" style="display:none;">Download</a>
+        <button id="ac-copy-btn" type="button" class="btn btn-secondary btn-sm" style="display:none;">Copy Text</button>
+        <button id="ac-enhance-btn" type="button" class="btn btn-primary btn-sm">Enhance Result</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RECENT CREATIONS (Shared across Create & My Creations) -->
+<div id="ac-recent-section" class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+    <h2 style="margin:0;font-size:16.5px;font-weight:700;">Recent Creations</h2>
+    <div class="ac-filters-row" style="margin:0;">
+      <button type="button" class="ac-filter-pill active" data-filter="all">All</button>
+      <button type="button" class="ac-filter-pill" data-filter="images">Images</button>
+      <button type="button" class="ac-filter-pill" data-filter="videos">Videos</button>
+      <button type="button" class="ac-filter-pill" data-filter="graphics">Graphics</button>
+      <button type="button" class="ac-filter-pill" data-filter="content">Content</button>
+      <button type="button" class="ac-filter-pill" data-filter="favorites">Favorites</button>
+    </div>
+  </div>
+  <div id="ac-gallery-grid" class="ac-gallery-grid"></div>
+</div>
+
+<!-- INSPIRATION TAB VIEW -->
+<div id="ac-view-inspiration" class="card" style="display:none;">
+  <h2 style="margin:0 0 12px;font-size:17px;font-weight:700;">Prompt Inspiration</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;">
+    <div class="card" style="padding:14px;cursor:pointer;" data-inspire-type="image" data-inspire="Cosmic glowing purple planet rising above misty mountains and a quiet illuminated valley">
+      <strong>Cosmic Valley Scene</strong>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0 0;">Click to load prompt into Image creator</p>
+    </div>
+    <div class="card" style="padding:14px;cursor:pointer;" data-inspire-type="graphic" data-inspire="Clean modern hackathon announcement poster for Sophia College AI Science Hub">
+      <strong>College Event Poster</strong>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0 0;">Click to load prompt into Design/Graphics</p>
+    </div>
+    <div class="card" style="padding:14px;cursor:pointer;" data-inspire-type="content" data-inspire="Write a professional internship cover letter highlighting Python, Flask, and Machine Learning projects">
+      <strong>Internship Cover Letter</strong>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0 0;">Click to load prompt into Write Content</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/ai_create.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,274 @@
+/* ==========================================================================
+   LIFEOS ORBIT — YOU ("YOUR SPACE") MODULE
+   ========================================================================== */
+
+.you-hero-banner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  padding: 28px 30px;
+  min-height: 156px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+  background-color: #11152c;
+  background-image:
+    linear-gradient(90deg, rgba(13, 17, 38, 0.92) 0%, rgba(13, 17, 38, 0.58) 52%, rgba(13, 17, 38, 0.35) 100%),
+    url("/static/images/you-banner.jpg");
+  background-size: cover;
+  background-position: center right;
+  color: #ffffff;
+  flex-wrap: wrap;
+}
+
+.you-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+
+.you-hero-title {
+  margin: 4px 0 6px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.you-hero-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: #cbd5e1;
+  max-width: 440px;
+}
+
+.you-quote-glass {
+  background: rgba(15, 20, 40, 0.65);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 16px 20px;
+  max-width: 290px;
+  font-size: 13px;
+  font-style: italic;
+  color: #f1f5f9;
+}
+
+/* 3-Column Rows */
+.you-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.you-row-3 > * {
+  min-width: 0;
+}
+
+.you-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.you-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.you-link-muted {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.you-icon-edit {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 4px;
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.you-icon-edit:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+/* Profile Card */
+.you-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.you-avatar-glow {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5b4ef6, #a855f7);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 22px var(--brand-glow);
+  border: 2px solid rgba(196, 181, 253, 0.45);
+}
+
+.you-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.you-tag-pill {
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+/* Quick Info 2x2 */
+.you-quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.you-quick-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.you-mini-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Goals Filter Pills */
+.you-filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.you-filter-btn {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.you-filter-btn.active {
+  background: var(--brand-primary);
+  color: #ffffff;
+  border-color: var(--brand-primary);
+}
+
+/* Goal & Skill Progress Bars */
+.you-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.you-goal-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+}
+
+.you-progress-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border-color);
+  overflow: hidden;
+}
+
+.you-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b4ef6, #8b5cf6);
+}
+
+.you-skill-row {
+  display: grid;
+  grid-template-columns: 30px 110px 1fr 38px 24px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.you-doc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+}
+
+.you-insight-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.you-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  font-size: 13px;
+}
+
+@media (max-width: 1180px) {
+  .you-row-3 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .you-skill-row { grid-template-columns: 28px 90px 1fr 34px 22px; font-size: 12px; }
+  .you-quick-grid { grid-template-columns: 1fr; }
+}

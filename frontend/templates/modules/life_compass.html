@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+{% from "_icons.html" import render_modern_arrow %}
+
+{% block title %}Life Compass · LIFEOS ORBIT{% endblock %}
+
+{% block extra_css %}
+<style>
+  .lc-top { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:18px; flex-wrap:wrap; }
+  .lc-view-pills { display:flex; gap:6px; padding:4px; border-radius:12px; background:var(--bg-surface); border:1px solid var(--border-color); flex-wrap:wrap; }
+  .lc-tab { padding:7px 14px; border-radius:9px; border:none; background:transparent; color:var(--text-secondary); font-size:13px; font-weight:600; }
+  .lc-tab.active { background:var(--brand-soft); color:var(--brand-primary); }
+
+  .lc-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:16px; }
+  .lc-kpi { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px; border-radius:14px; border:1px solid var(--border-color); min-width:0; }
+  .lc-kpi-left { display:flex; align-items:center; gap:12px; min-width:0; }
+  .lc-kpi-icon { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; font-size:18px; flex-shrink:0; }
+
+  .lc-grid-3 { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:16px; margin-bottom:16px; }
+  .lc-grid-3 > * { min-width:0; }
+
+  .lc-areas-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .lc-area-tile { padding:16px 8px; border-radius:12px; text-align:center; font-size:12px; font-weight:700; border:1px solid var(--border-subtle); display:flex; flex-direction:column; align-items:center; gap:7px; }
+
+  .lc-progress-track { flex:1; height:7px; border-radius:999px; background:var(--border-color); overflow:hidden; }
+  .lc-progress-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#5b4ef6,#10b981); }
+
+  .lc-week-row { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid var(--border-subtle); font-size:12.5px; }
+  .lc-week-day { width:44px; font-weight:700; color:var(--text-secondary); flex-shrink:0; }
+
+  .lc-quick-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .lc-quick-tile { padding:12px 6px; border-radius:11px; border:1px solid var(--border-subtle); text-align:center; font-size:12px; font-weight:600; }
+  .lc-quick-tile.active { border-color:var(--brand-primary); box-shadow:0 0 0 2px var(--brand-glow); }
+
+  @media (max-width:1160px) { .lc-kpis { grid-template-columns:repeat(2,1fr); } .lc-grid-3 { grid-template-columns:1fr; } }
+  @media (max-width:600px) { .lc-kpis { grid-template-columns:1fr; } .lc-areas-grid { grid-template-columns:repeat(2,1fr); } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="lc-top">
+  <div>
+    <h1 style="margin:0;font-size:28px;font-weight:800;">Life Compass</h1>
+    <p style="margin:4px 0 0;color:var(--text-muted);font-size:14px;">Plan. Prioritize. Stay on track. Your personal compass to a more intentional life.</p>
+  </div>
+
+  <div class="lc-view-pills" role="tablist">
+    <button type="button" class="lc-tab active" data-lc-tab="overview">Overview</button>
+    <button type="button" class="lc-tab" data-lc-tab="goals">Goals</button>
+    <button type="button" class="lc-tab" data-lc-tab="plan">Plan</button>
+    <button type="button" class="lc-tab" data-lc-tab="progress">Progress</button>
+    <button type="button" class="lc-tab" data-lc-tab="reflections">Reflections</button>
+  </div>
+</div>
+
+<!-- 4 Pastel KPI Cards -->
+<div class="lc-kpis">
+  <div class="lc-kpi accent-lavender">
+    <div class="lc-kpi-left">
+      <div class="lc-kpi-icon module-icon-box">🎯</div>
+      <div><div style="font-size:12px;color:var(--text-muted);">Goals</div><div id="lc-goals-cnt" style="font-size:22px;font-weight:800;">0</div></div>
+    </div>
+    {{ render_modern_arrow(14) }}
+  </div>
+
+  <div class="lc-kpi accent-mint">
+    <div class="lc-kpi-left">
+      <div class="lc-kpi-icon module-icon-box">📅</div>
+      <div style="min-width:0;"><div style="font-size:12px;color:var(--text-muted);">Current Focus</div><div id="lc-current-focus" style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div></div>
+    </div>
+    {{ render_modern_arrow(14) }}
+  </div>
+
+  <div class="lc-kpi accent-peach">
+    <div class="lc-kpi-left" style="flex:1;">
+      <div class="lc-kpi-icon module-icon-box">📊</div>
+      <div style="flex:1;"><div style="font-size:12px;color:var(--text-muted);">Overall Progress</div><div id="lc-overall-pct" style="font-size:22px;font-weight:800;">0%</div></div>
+    </div>
+    {{ render_modern_arrow(14) }}
+  </div>
+
+  <div class="lc-kpi accent-sky">
+    <div class="lc-kpi-left">
+      <div class="lc-kpi-icon module-icon-box">⚡</div>
+      <div style="min-width:0;"><div style="font-size:12px;color:var(--text-muted);">Today's Priority</div><div id="lc-today-prio" style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div></div>
+    </div>
+    {{ render_modern_arrow(14) }}
+  </div>
+</div>
+
+<!-- Middle 3-Column Row: Goal Areas | Active Goals | This Week -->
+<div class="lc-grid-3">
+  <div class="card" id="lc-card-areas">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;font-size:16px;font-weight:700;">Goal Areas</h2>
+    </div>
+    <div class="lc-areas-grid">
+      <div class="lc-area-tile accent-rose"><span style="font-size:20px;">🎓</span>Study &amp; Career</div>
+      <div class="lc-area-tile accent-sky"><span style="font-size:20px;">📊</span>Skills</div>
+      <div class="lc-area-tile accent-mint"><span style="font-size:20px;">🍃</span>Health</div>
+      <div class="lc-area-tile accent-lavender"><span style="font-size:20px;">🧠</span>Growth</div>
+      <div class="lc-area-tile accent-peach"><span style="font-size:20px;">☀️</span>Habits</div>
+      <div class="lc-area-tile accent-indigo"><span style="font-size:20px;">🪙</span>Finance</div>
+    </div>
+  </div>
+
+  <div class="card" id="lc-card-goals">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;font-size:16px;font-weight:700;">Active Goals</h2>
+      <span class="badge">Slide to update</span>
+    </div>
+    <div id="lc-goals-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+  </div>
+
+  <div class="card" id="lc-card-week">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:16px;font-weight:700;">This Week</h2>
+      <span class="badge badge-brand">Planner</span>
+    </div>
+    <div id="lc-week-list"></div>
+  </div>
+</div>
+
+<!-- Bottom 3-Column Row: Today's Tasks | Progress Overview | Quick Add -->
+<div class="lc-grid-3">
+  <div class="card" id="lc-card-tasks">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;font-size:16px;font-weight:700;">Today's Tasks</h2>
+      <span id="lc-task-count-badge" class="badge">0/0</span>
+    </div>
+    <div id="lc-tasks-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+
+  <div class="card" id="lc-card-chart">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:16px;font-weight:700;">Progress Overview</h2>
+      <span class="badge">By Goal</span>
+    </div>
+    <div id="lc-progress-chart"></div>
+  </div>
+
+  <div class="card" id="lc-card-quick">
+    <h2 style="margin:0 0 12px;font-size:16px;font-weight:700;">Quick Add</h2>
+    <div class="lc-quick-4">
+      <button type="button" class="lc-quick-tile accent-lavender active" data-qtype="task">✓<br/>Task</button>
+      <button type="button" class="lc-quick-tile accent-rose" data-qtype="goal">🎯<br/>Goal</button>
+      <button type="button" class="lc-quick-tile accent-sky" data-qtype="skill">📊<br/>Skill</button>
+      <button type="button" class="lc-quick-tile accent-peach" data-qtype="habit">☀️<br/>Habit</button>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <input id="lc-quick-input" class="input-field" style="flex:1;height:38px;" type="text" placeholder="Add a quick task, goal, or skill..." />
+      <button id="lc-quick-btn" type="button" class="btn btn-primary btn-sm">+ Add</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function(){
+  const goalsList = document.getElementById("lc-goals-list");
+  const tasksList = document.getElementById("lc-tasks-list");
+  const weekList = document.getElementById("lc-week-list");
+  const chartBox = document.getElementById("lc-progress-chart");
+  let quickType = "task";
+
+  document.querySelectorAll("[data-qtype]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-qtype]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      quickType = btn.dataset.qtype;
+    });
+  });
+
+  document.querySelectorAll("[data-lc-tab]").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("[data-lc-tab]").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const v = tab.dataset.lcTab;
+      document.getElementById("lc-card-areas").style.display = (v==="overview"||v==="goals") ? "block" : "none";
+      document.getElementById("lc-card-goals").style.display = (v==="overview"||v==="goals"||v==="progress") ? "block" : "none";
+      document.getElementById("lc-card-week").style.display = (v==="overview"||v==="plan") ? "block" : "none";
+      document.getElementById("lc-card-tasks").style.display = (v==="overview"||v==="plan") ? "block" : "none";
+      document.getElementById("lc-card-chart").style.display = (v==="overview"||v==="progress"||v==="reflections") ? "block" : "none";
+    });
+  });
+
+  async function loadOverview(){
+    const res = await fetch("/api/compass/overview");
+    if(!res.ok) return;
+    const data = await res.json();
+    document.getElementById("lc-goals-cnt").textContent = data.stats.goals_count;
+    document.getElementById("lc-current-focus").textContent = data.stats.current_focus;
+    document.getElementById("lc-overall-pct").textContent = data.stats.overall_progress + "%";
+    document.getElementById("lc-today-prio").textContent = data.stats.today_priority;
+    document.getElementById("lc-task-count-badge").textContent = `${data.stats.done_tasks}/${data.stats.total_tasks}`;
+
+    goalsList.innerHTML = data.goals.length ? data.goals.map(g => `
+      <div style="padding:10px 12px;border-radius:11px;background:var(--bg-subtle);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:13px;">${g.title}</strong>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="badge">${g.progress}%</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-goal-del="${g.id}" style="padding:2px 5px;" title="Delete goal">🗑</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+          <input type="range" min="0" max="100" value="${g.progress}" data-goal-progress="${g.id}" style="flex:1;" />
+          <span style="font-size:11px;color:var(--text-muted);">${g.due_date}</span>
+        </div>
+      </div>`).join("") : '<div class="empty-state" style="padding:20px;"><div class="empty-state-title">No goals yet</div></div>';
+
+    tasksList.innerHTML = data.tasks.length ? data.tasks.map(t => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:9px;background:var(--bg-subtle);">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;${t.is_done?'text-decoration:line-through;color:var(--text-muted);':''}">
+          <input type="checkbox" ${t.is_done?'checked':''} data-task-toggle="${t.id}" />
+          ${t.title}
+        </label>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="badge">${t.duration_mins}m</span>
+          <button type="button" class="btn btn-ghost btn-sm" data-task-del="${t.id}" style="padding:2px 5px;" title="Delete task">🗑</button>
+        </div>
+      </div>`).join("") : '<div class="empty-state" style="padding:20px;"><div class="empty-state-title">No tasks yet</div></div>';
+
+    const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+    weekList.innerHTML = days.map((d, i) => {
+      const task = data.tasks[i];
+      return `<div class="lc-week-row"><span class="lc-week-day">${d}</span><span style="color:var(--text-secondary);flex:1;">${task ? task.title : "Open focus slot"}</span></div>`;
+    }).join("");
+
+    if(data.goals.length){
+      const pts = data.goals.slice(0, 6).map((g, idx) => {
+        const x = data.goals.length === 1 ? 140 : 20 + (idx * 260) / Math.max(1, Math.min(6, data.goals.length) - 1);
+        const y = 100 - (g.progress * 0.8);
+        return `${x},${y}`;
+      }).join(" ");
+      chartBox.innerHTML = `<svg viewBox="0 0 300 115" style="width:100%;height:115px;"><polyline fill="none" stroke="var(--brand-primary)" stroke-width="3" points="${pts}"/></svg>`;
+    } else {
+      chartBox.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);padding:16px 0;">Add goals to see your progress trajectory.</div>';
+    }
+  }
+
+  document.getElementById("lc-quick-btn").addEventListener("click", async () => {
+    const val = document.getElementById("lc-quick-input").value.trim();
+    if(!val) return;
+    if(quickType === "goal"){
+      await fetch("/api/compass/goals", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({title:val, category:"Study & Career", progress:10}) });
+    } else if(quickType === "skill"){
+      await fetch("/api/you/skills", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({name:val, proficiency:50}) });
+      window.showToast("Skill added to YOU profile");
+    } else {
+      await fetch("/api/compass/tasks", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({title:val, due_label: quickType==="habit"?"Daily Habit":"Today"}) });
+    }
+    document.getElementById("lc-quick-input").value = "";
+    loadOverview();
+  });
+
+  goalsList.addEventListener("change", async (e) => {
+    if(e.target.dataset.goalProgress){
+      await fetch(`/api/compass/goals/${e.target.dataset.goalProgress}`, { method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify({progress:Number(e.target.value)}) });
+      loadOverview();
+    }
+  });
+  goalsList.addEventListener("click", async (e) => {
+    const del = e.target.closest("[data-goal-del]");
+    if(del){ await fetch(`/api/compass/goals/${del.dataset.goalDel}`, {method:"DELETE"}); loadOverview(); }
+  });
+  tasksList.addEventListener("change", async (e) => {
+    if(e.target.dataset.taskToggle){
+      await fetch(`/api/compass/tasks/${e.target.dataset.taskToggle}`, { method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify({is_done:e.target.checked}) });
+      loadOverview();
+    }
+  });
+  tasksList.addEventListener("click", async (e) => {
+    const del = e.target.closest("[data-task-del]");
+    if(del){ await fetch(`/api/compass/tasks/${del.dataset.taskDel}`, {method:"DELETE"}); loadOverview(); }
+  });
+
+  loadOverview();
+})();
+</script>
+{% endblock %}

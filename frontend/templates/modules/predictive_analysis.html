@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}Predictive Analysis · LIFEOS ORBIT{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/predictive_analysis.css') }}" />
+<style>
+  .pa-grad-word { background:linear-gradient(90deg,#8b5cf6,#ec4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .pa-how-step { display:flex; align-items:flex-start; gap:10px; font-size:12.5px; color:var(--text-secondary); }
+  .pa-how-num { width:24px; height:24px; border-radius:50%; color:#fff; font-size:12px; font-weight:800; display:grid; place-items:center; flex-shrink:0; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="pa-top-row">
+  <div>
+    <h1 class="pa-title">Predictive <span class="pa-grad-word">Analysis</span></h1>
+    <p class="pa-subtitle">Turn your data into meaningful predictions using real Scikit-learn Machine Learning.</p>
+    <div class="pa-steps-pills">
+      <span class="pa-step-pill active" id="pill-upload">📤 Upload</span>
+      <span class="pa-step-pill" id="pill-analyze">🔎 Analyze</span>
+      <span class="pa-step-pill" id="pill-predict">✨ Predict</span>
+      <span class="pa-step-pill" id="pill-insights">💡 Get Insights</span>
+    </div>
+  </div>
+
+  <div class="lia-mini-banner">
+    <img src="{{ url_for('static', filename='images/lia-robot.jpg') }}" alt="LIA Mascot" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(139,92,246,0.45);flex-shrink:0;" />
+    <div style="font-size:12.5px;color:var(--text-secondary);">
+      <strong style="color:var(--text-primary);display:block;">Hi! 👋</strong>
+      Upload your data or choose a prediction type. I'll help you find meaningful insights.
+    </div>
+  </div>
+</div>
+
+<div class="pa-grid">
+  <!-- LEFT MAIN WORKFLOW -->
+  <div class="pa-stack">
+    <!-- Step 1 -->
+    <div class="card">
+      <div class="pa-card-heading">
+        <h2 class="pa-card-title"><span class="step-badge-num">1</span> What would you like to predict?</h2>
+        <button id="pa-ai-suggest-btn" type="button" class="btn btn-ghost btn-sm" style="color:var(--brand-primary);">✨ Not sure? Let AI suggest &rarr;</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:12px;">
+        <div>
+          <label for="pa-prediction-type" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-secondary);">Choose a prediction type</label>
+          <select id="pa-prediction-type" class="input-field">
+            <option value="Auto Discover">Auto Discover (Recommended)</option>
+            <option value="Study Performance">Study Performance</option>
+            <option value="Health & Wellness">Health &amp; Wellness</option>
+            <option value="Finance & Expense">Finance &amp; Expense</option>
+            <option value="Career & Skills">Career &amp; Skills</option>
+            <option value="Productivity & Habits">Productivity &amp; Habits</option>
+            <option value="General / Custom">General / Custom</option>
+          </select>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label for="pa-target-col" style="font-size:12px;font-weight:600;color:var(--text-secondary);">Target Column (Optional)</label>
+            <span id="pa-selected-type-pill" class="badge badge-brand">Auto Discover</span>
+          </div>
+          <input id="pa-target-col" class="input-field" type="text" placeholder="Leave blank for auto-detect" />
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label for="pa-goal-text" style="font-size:12px;font-weight:600;color:var(--text-secondary);">Describe your goal</label>
+          <span id="pa-goal-count" style="font-size:11.5px;color:var(--text-muted);">0/300</span>
+        </div>
+        <textarea id="pa-goal-text" class="input-field" style="height:74px;padding:10px 14px;resize:vertical;" maxlength="300" placeholder="E.g. I want to predict my study performance based on my daily study hours."></textarea>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="card">
+      <div class="pa-card-heading">
+        <h2 class="pa-card-title"><span class="step-badge-num">2</span> Upload or Select Your Dataset</h2>
+        <span id="pa-selected-dataset-badge" class="badge">No dataset selected</span>
+      </div>
+
+      <div class="pa-upload-split">
+        <div id="pa-dropzone" class="pa-dropzone">
+          <div style="font-size:24px;margin-bottom:4px;">☁️</div>
+          <div style="font-size:13.5px;font-weight:600;margin-bottom:4px;">Drag &amp; Drop your file here</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Supported formats: CSV, JSON</div>
+          <input id="pa-file-input" type="file" accept=".csv,.json" hidden />
+          <button id="pa-browse-btn" type="button" class="btn btn-primary btn-sm">Browse Files</button>
+        </div>
+
+        <div class="pa-or-divider">OR</div>
+
+        <div class="pa-sample-box">
+          <div style="font-size:13.5px;font-weight:700;">Use a Sample Dataset</div>
+          <div style="font-size:12px;color:var(--text-muted);">Try with example data to explore.</div>
+          <select id="pa-sample-select" class="input-field">
+            <option value="">Select a sample dataset...</option>
+            {% for key, meta in samples.items() %}
+            <option value="{{ key }}">{{ meta.name }}</option>
+            {% endfor %}
+          </select>
+          <button id="pa-load-sample-btn" type="button" class="btn btn-secondary btn-sm">Load Sample</button>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <button id="pa-analyze-btn" type="button" class="btn btn-primary" style="width:100%;height:44px;background:linear-gradient(90deg,#5b4ef6,#9333ea);">
+          ✨ Analyze My Data &rarr;
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3: Results & What-If -->
+    <div id="pa-empty-results" class="card">
+      <div class="empty-state">
+        <div class="empty-state-title">Upload your data to begin</div>
+        <p class="empty-state-desc">
+          Upload a CSV/JSON file or load a sample dataset and click "Analyze My Data" to train and evaluate real Scikit-learn models.
+        </p>
+      </div>
+    </div>
+
+    <div id="pa-results-panel" class="pa-stack" style="display:none;">
+      <div class="card">
+        <div class="pa-card-heading">
+          <h2 class="pa-card-title">Evaluation &amp; Best Model</h2>
+          <span id="pa-task-badge" class="badge badge-brand"></span>
+        </div>
+        <div id="pa-profile-line" style="font-size:13px;color:var(--text-secondary);"></div>
+        <div id="pa-metrics-grid" class="metrics-grid"></div>
+
+        <h3 style="margin:14px 0 8px;font-size:14.5px;font-weight:700;">Model Comparison (80/20 Train-Test Split)</h3>
+        <div style="overflow-x:auto;">
+          <table class="pa-table" id="pa-comparison-table"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pa-card-heading">
+          <h2 class="pa-card-title">AI Explanation (Based on Real Metrics)</h2>
+          <span class="badge">ML &rarr; AI Boundary</span>
+        </div>
+        <div id="pa-explanation-box" style="font-size:13.5px;line-height:1.65;white-space:pre-wrap;color:var(--text-secondary);"></div>
+      </div>
+
+      <div class="card">
+        <div class="pa-card-heading">
+          <h2 class="pa-card-title">What-If / Scenario Analysis</h2>
+          <span class="badge badge-brand">Interactive Simulator</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--text-muted);">
+          Adjust input values below to compare the baseline prediction against your modified scenario.
+        </p>
+        <div id="pa-whatif-inputs" class="whatif-grid"></div>
+        <button id="pa-whatif-btn" type="button" class="btn btn-primary btn-sm">Run Scenario Comparison</button>
+        <div id="pa-whatif-result" style="margin-top:12px;display:none;padding:14px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-color);font-size:13.5px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDEBAR INFO -->
+  <div class="pa-stack">
+    <div class="card">
+      <h2 class="pa-card-title" style="margin-bottom:14px;">💡 How it works?</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="pa-how-step"><span class="pa-how-num" style="background:#3b82f6;">1</span><div><strong style="color:var(--text-primary);display:block;">Choose what you want to predict</strong>Select a prediction type or write your own goal.</div></div>
+        <div class="pa-how-step"><span class="pa-how-num" style="background:#10b981;">2</span><div><strong style="color:var(--text-primary);display:block;">Upload your data</strong>Provide a dataset (CSV, JSON) or sample.</div></div>
+        <div class="pa-how-step"><span class="pa-how-num" style="background:#8b5cf6;">3</span><div><strong style="color:var(--text-primary);display:block;">We analyze your data</strong>Scikit-learn trains &amp; evaluates real ML models.</div></div>
+        <div class="pa-how-step"><span class="pa-how-num" style="background:#f59e0b;">4</span><div><strong style="color:var(--text-primary);display:block;">Get predictions &amp; insights</strong>Inspect real metrics and test What-If scenarios.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="pa-card-title" style="margin-bottom:12px;">✨ Popular Prediction Types</h2>
+      <button type="button" class="popular-type-btn" data-type="Study Performance" data-sample="study_performance">
+        <span>🎓 Study Performance</span><span>&rsaquo;</span>
+      </button>
+      <button type="button" class="popular-type-btn" data-type="Productivity & Habits" data-sample="habit_completion">
+        <span>📊 Productivity &amp; Habits</span><span>&rsaquo;</span>
+      </button>
+      <button type="button" class="popular-type-btn" data-type="Finance & Expense" data-sample="expense_forecast">
+        <span>💰 Finance &amp; Expense</span><span>&rsaquo;</span>
+      </button>
+    </div>
+
+    <div class="card">
+      <h2 class="pa-card-title" style="margin-bottom:12px;">Recent ML Runs</h2>
+      <div id="pa-history-list" style="font-size:13px;color:var(--text-muted);">Loading...</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/predictive_analysis.js') }}"></script>
+{% endblock %}

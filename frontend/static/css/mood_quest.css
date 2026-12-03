@@ -1,0 +1,477 @@
+/* ==========================================================================
+   LIFEOS ORBIT — MOOD QUEST MODULE (Light & Dark Adaptive)
+   ========================================================================== */
+
+.mq-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: linear-gradient(125deg, var(--pastel-lavender-bg) 0%, var(--pastel-peach-bg) 100%);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+[data-theme="dark"] .mq-hero {
+  background: linear-gradient(125deg, rgba(88, 28, 135, 0.32) 0%, rgba(30, 27, 75, 0.72) 55%, rgba(15, 23, 42, 0.9) 100%);
+}
+
+.mq-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mq-sun-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fde047, #f59e0b);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+  flex-shrink: 0;
+}
+
+.mq-quest-grad {
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.mq-lia-bubble-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mq-lia-bubble {
+  padding: 10px 15px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  max-width: 280px;
+  line-height: 1.45;
+  box-shadow: var(--shadow-sm);
+}
+
+.mq-lia-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(167, 139, 250, 0.5);
+  box-shadow: 0 6px 18px var(--brand-glow);
+  flex-shrink: 0;
+}
+
+/* Main Grid */
+.mq-grid {
+  display: grid;
+  grid-template-columns: 1.68fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.mq-grid > *,
+.mq-stack {
+  min-width: 0;
+}
+
+.mq-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Mood Selector Tiles */
+.mq-moods-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.mq-mood-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.mq-mood-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+}
+
+.mq-mood-btn.active {
+  background: var(--brand-soft);
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-glow);
+}
+
+.mq-orb {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.orb-happy { background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35); }
+.orb-calm { background: radial-gradient(circle at 30% 30%, #bbf7d0, #10b981); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35); }
+.orb-tired { background: radial-gradient(circle at 30% 30%, #ddd6fe, #8b5cf6); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35); }
+.orb-sad { background: radial-gradient(circle at 30% 30%, #bfdbfe, #3b82f6); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35); }
+.orb-stressed { background: radial-gradient(circle at 30% 30%, #fecaca, #ef4444); box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35); }
+.orb-anxious { background: radial-gradient(circle at 30% 30%, #fbcfe8, #ec4899); box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35); }
+.orb-neutral { background: radial-gradient(circle at 30% 30%, #fed7aa, #a8a29e); box-shadow: 0 4px 12px rgba(168, 162, 158, 0.3); }
+.orb-custom { background: var(--bg-surface); border: 1.5px dashed var(--border-color); color: var(--text-secondary); font-size: 18px; }
+
+.mq-tell-btn {
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(90deg, #6366f1 0%, #c026d3 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(192, 38, 211, 0.28);
+}
+
+/* AI Suggestions 4-Card Row */
+.mq-suggest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.mq-suggest-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  color: var(--text-primary);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.mq-suggest-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+}
+
+.mq-sug-purple { background: var(--pastel-lavender-bg); }
+.mq-sug-amber { background: var(--pastel-peach-bg); }
+.mq-sug-green { background: var(--pastel-mint-bg); }
+.mq-sug-blue { background: var(--pastel-sky-bg); }
+
+/* Recommended Games 6-Card Grid */
+.mq-games-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 10px;
+}
+
+.mq-game-tile {
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  overflow: hidden;
+  text-align: left;
+  color: var(--text-primary);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.mq-game-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+}
+
+.mq-game-art {
+  height: 70px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  color: #ffffff;
+}
+
+/* Today's Mood Donut */
+.mq-donut-split {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mq-donut-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: conic-gradient(#10b981 0 38%, #8b5cf6 38% 64%, #ec4899 64% 82%, #f59e0b 82% 100%);
+  padding: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mq-donut-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.mq-count-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mq-quick-action-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  text-align: left;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.mq-quick-action-btn:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-soft);
+}
+
+/* Modal */
+.mq-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 28, 0.65);
+  backdrop-filter: blur(4px);
+  display: none;
+  place-items: center;
+  z-index: 80;
+  padding: 16px;
+}
+
+.mq-modal-backdrop.open { display: grid; }
+
+.mq-modal {
+  width: 100%;
+  max-width: 540px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.mq-game-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.memory-tile {
+  height: 64px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: linear-gradient(135deg, var(--brand-soft), var(--bg-subtle));
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.memory-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+}
+
+.memory-tile.matched {
+  background: var(--pastel-mint-bg);
+  border-color: #10b981;
+}
+
+/* Color Connect (Simon Neon Pads) */
+.simon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 280px;
+  margin: 12px auto;
+}
+
+.simon-pad {
+  height: 98px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  opacity: 0.72;
+  transition: transform 0.12s ease, opacity 0.12s ease, box-shadow 0.12s ease;
+}
+
+.simon-pad.lit,
+.simon-pad:active {
+  opacity: 1;
+  transform: scale(1.04);
+  box-shadow: 0 0 28px currentColor;
+}
+
+/* Word Quest Tiles */
+.wq-letters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+
+.wq-tile {
+  min-width: 40px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--pastel-lavender-bg);
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.wq-tile:disabled {
+  opacity: 0.35;
+}
+
+/* Sliding 3x3 Number Puzzle */
+.np-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  max-width: 260px;
+  margin: 12px auto;
+}
+
+.np-tile {
+  height: 76px;
+  border-radius: 13px;
+  border: 1px solid var(--border-color);
+  background: linear-gradient(135deg, var(--pastel-indigo-bg), var(--bg-subtle));
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.np-tile.correct {
+  border-color: #10b981;
+  background: var(--pastel-mint-bg);
+}
+
+.np-tile.empty {
+  background: transparent;
+  border: 1.5px dashed var(--border-color);
+  cursor: default;
+}
+
+/* Zen Canvas & Reflex Arena */
+.zen-canvas {
+  width: 100%;
+  height: 240px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: radial-gradient(circle at center, #0f172a, #060914);
+  cursor: crosshair;
+  display: block;
+}
+
+.reflex-arena {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.reflex-target {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #5b4ef6, #ec4899);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 6px 20px var(--brand-glow);
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 1140px) {
+  .mq-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 820px) {
+  .mq-moods-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mq-suggest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mq-games-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .mq-games-row, .mq-suggest-grid { grid-template-columns: 1fr; }
+  .mq-donut-split { flex-direction: column; align-items: flex-start; }
+}

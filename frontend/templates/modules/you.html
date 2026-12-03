@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}YOU · Your Space · LIFEOS ORBIT{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/you.css') }}" />
+{% endblock %}
+
+{% block content %}
+<!-- Top Sunset Study Banner -->
+<section class="you-hero-banner">
+  <div>
+    <div class="you-eyebrow">YOU</div>
+    <h1 class="you-hero-title">Your Space, {{ g.user.full_name.split(' ')[0] }}</h1>
+    <p class="you-hero-sub">Understand yourself, track your journey, and grow with personalized insights.</p>
+  </div>
+  <div class="you-quote-glass">
+    “A better you, builds a brighter tomorrow.”
+    <div style="font-style:normal;font-size:11.5px;color:#94a3b8;margin-top:6px;">— LIFEOS</div>
+  </div>
+</section>
+
+<!-- Row 1: Profile | About Me | Quick Info -->
+<section class="you-row-3">
+  <!-- Profile Card -->
+  <div class="card">
+    <div class="you-profile-top">
+      <div class="you-avatar-glow">{{ g.user.full_name[0]|upper }}</div>
+      <div style="min-width:0;flex:1;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <strong style="font-size:17px;">{{ g.user.full_name }}</strong>
+          <button id="you-edit-profile-btn" type="button" class="you-icon-edit" title="Edit profile">✎</button>
+        </div>
+        <div id="you-headline-view" style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">Student | AI Enthusiast</div>
+        <div style="font-size:12px;color:var(--text-muted);">{{ g.user.email }}</div>
+        <div id="you-tags-view" class="you-tags-row"></div>
+      </div>
+    </div>
+
+    <div id="you-profile-editor" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+      <input id="you-headline-input" class="input-field" style="height:34px;margin-bottom:8px;" type="text" placeholder="Headline (e.g. BCA Student | AI Enthusiast)" />
+      <input id="you-tags-input" class="input-field" style="height:34px;margin-bottom:8px;" type="text" placeholder="Tags comma-separated (Student, Tech, Creative)" />
+      <button id="you-save-profile-btn" type="button" class="btn btn-primary btn-sm">Save</button>
+    </div>
+  </div>
+
+  <!-- About Me Card -->
+  <div class="card">
+    <div class="you-card-head" style="margin-bottom:10px;">
+      <h2 class="you-card-title">About Me</h2>
+      <button id="you-edit-bio-btn" type="button" class="you-icon-edit" title="Edit About Me">✎</button>
+    </div>
+    <p id="you-bio-view" style="margin:0;font-size:13.5px;color:var(--text-secondary);line-height:1.6;">
+      Click edit (✎) to add a short introduction about your studies, interests, and goals.
+    </p>
+    <div id="you-bio-editor" style="display:none;">
+      <textarea id="you-bio-input" class="input-field" style="height:92px;padding:10px;resize:vertical;" placeholder="Write about yourself..."></textarea>
+      <button id="you-save-bio-btn" type="button" class="btn btn-primary btn-sm" style="margin-top:8px;">Save About Me</button>
+    </div>
+  </div>
+
+  <!-- Quick Info Card -->
+  <div class="card">
+    <div class="you-card-head" style="margin-bottom:10px;">
+      <h2 class="you-card-title">Quick Info</h2>
+    </div>
+    <div class="you-quick-grid">
+      <div class="you-quick-item">
+        <div class="you-mini-icon accent-indigo module-icon-box">🎯</div>
+        <div><strong id="qi-goals">0</strong> <span style="font-size:12px;color:var(--text-secondary);">Active Goals</span></div>
+      </div>
+      <div class="you-quick-item">
+        <div class="you-mini-icon accent-sky module-icon-box">📄</div>
+        <div><strong id="qi-docs">0</strong> <span style="font-size:12px;color:var(--text-secondary);">Documents</span></div>
+      </div>
+      <div class="you-quick-item">
+        <div class="you-mini-icon accent-mint module-icon-box">📊</div>
+        <div><strong id="qi-skills">0</strong> <span style="font-size:12px;color:var(--text-secondary);">Skills</span></div>
+      </div>
+      <div class="you-quick-item">
+        <div class="you-mini-icon accent-lavender module-icon-box">✨</div>
+        <div><strong id="qi-insights">0</strong> <span style="font-size:12px;color:var(--text-secondary);">AI Insights</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Row 2: My Goals | My Skills | My Documents -->
+<section class="you-row-3">
+  <!-- My Goals -->
+  <div class="card">
+    <div class="you-card-head">
+      <h2 class="you-card-title">My Goals</h2>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="/module/life-compass" class="you-link-muted">View All &rarr;</a>
+        <button id="you-toggle-goal-form" type="button" class="btn btn-primary btn-sm">+ Add Goal</button>
+      </div>
+    </div>
+
+    <div class="you-filter-pills">
+      <button type="button" class="you-filter-btn active" data-goal-cat="All">All</button>
+      <button type="button" class="you-filter-btn" data-goal-cat="Academic">Academic</button>
+      <button type="button" class="you-filter-btn" data-goal-cat="Career">Career</button>
+      <button type="button" class="you-filter-btn" data-goal-cat="Personal">Personal</button>
+      <button type="button" class="you-filter-btn" data-goal-cat="Skills">Skills</button>
+    </div>
+
+    <div id="you-add-goal-form" style="display:none;margin-bottom:10px;padding:10px;border-radius:10px;background:var(--bg-subtle);">
+      <input id="you-goal-title" class="input-field" style="height:34px;margin-bottom:6px;" type="text" placeholder="Goal title..." />
+      <div style="display:flex;gap:6px;">
+        <select id="you-goal-cat" class="input-field" style="height:34px;flex:1;">
+          <option value="Academic">Academic</option>
+          <option value="Career">Career</option>
+          <option value="Personal">Personal</option>
+          <option value="Skills">Skills</option>
+        </select>
+        <input id="you-goal-due" class="input-field" style="height:34px;width:110px;" type="text" placeholder="Due: May 2026" />
+        <button id="you-save-goal-btn" type="button" class="btn btn-primary btn-sm">Add</button>
+      </div>
+    </div>
+
+    <div id="you-goals-list" class="you-list-stack"></div>
+  </div>
+
+  <!-- My Skills -->
+  <div class="card">
+    <div class="you-card-head">
+      <h2 class="you-card-title">My Skills</h2>
+      <button id="you-toggle-skill-form" type="button" class="btn btn-ghost btn-sm">+ Add Skill</button>
+    </div>
+
+    <div id="you-add-skill-form" style="display:none;margin-bottom:10px;gap:6px;">
+      <input id="you-skill-name" class="input-field" style="height:34px;flex:1;" type="text" placeholder="Skill (e.g. Python)" />
+      <input id="you-skill-pct" class="input-field" style="height:34px;width:68px;" type="number" min="5" max="100" value="75" />
+      <button id="you-add-skill-btn" type="button" class="btn btn-primary btn-sm">Add</button>
+    </div>
+
+    <div id="you-skills-list" class="you-list-stack"></div>
+  </div>
+
+  <!-- My Documents -->
+  <div class="card">
+    <div class="you-card-head">
+      <h2 class="you-card-title">My Documents</h2>
+      <a href="/module/document-intelligence" class="you-link-muted">View All &rarr;</a>
+    </div>
+    <div id="you-docs-list" class="you-list-stack"></div>
+  </div>
+</section>
+
+<!-- Row 3: Recent Activity | AI Insights about You | What's Next? -->
+<section class="you-row-3">
+  <div class="card">
+    <div class="you-card-head">
+      <h2 class="you-card-title">Recent Activity</h2>
+      <a href="/" class="you-link-muted">View All &rarr;</a>
+    </div>
+    <div id="you-activity-list" class="you-list-stack"></div>
+  </div>
+
+  <div class="card">
+    <div class="you-card-head">
+      <h2 class="you-card-title">AI Insights about You</h2>
+      <span class="badge badge-brand">Live Context</span>
+    </div>
+    <div id="you-insights-list" class="you-list-stack"></div>
+  </div>
+
+  <div class="card">
+    <div class="you-card-head">
+      <h2 class="you-card-title">What's Next?</h2>
+      <a href="/module/life-compass" class="you-link-muted">View All &rarr;</a>
+    </div>
+    <div id="you-tasks-list" class="you-list-stack"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/you.js') }}"></script>
+{% endblock %}

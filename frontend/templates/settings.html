@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Settings · LIFEOS ORBIT{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:20px;">
+  <h1 style="margin:0;font-size:28px;font-weight:800;">Settings</h1>
+  <p style="margin:4px 0 0;color:var(--text-muted);font-size:14px;">Manage your LIFEOS ORBIT workspace preferences, appearance, and account security.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;">
+  <!-- Account Info -->
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:16.5px;font-weight:700;">Account Information</h2>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;">
+      <div style="padding:10px 12px;border-radius:10px;background:var(--bg-subtle);">
+        <div style="font-size:11.5px;color:var(--text-muted);">Full Name</div>
+        <strong>{{ g.user.full_name }}</strong>
+      </div>
+      <div style="padding:10px 12px;border-radius:10px;background:var(--bg-subtle);">
+        <div style="font-size:11.5px;color:var(--text-muted);">Email Address</div>
+        <strong>{{ g.user.email }}</strong>
+      </div>
+      <div style="padding:10px 12px;border-radius:10px;background:var(--bg-subtle);">
+        <div style="font-size:11.5px;color:var(--text-muted);">Data Isolation</div>
+        <strong>SQLite User-Scoped ({{ g.user.id }})</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appearance & Layout -->
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:16.5px;font-weight:700;">Appearance &amp; Shell</h2>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div>
+        <label style="display:block;font-size:12.5px;font-weight:600;color:var(--text-secondary);margin-bottom:5px;">Theme Mode</label>
+        <select id="set-theme" class="input-field">
+          <option value="light" {% if g.prefs.theme == 'light' %}selected{% endif %}>Light Mode</option>
+          <option value="dark" {% if g.prefs.theme == 'dark' %}selected{% endif %}>Dark Mode</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:12.5px;font-weight:600;color:var(--text-secondary);margin-bottom:5px;">Default Sidebar State</label>
+        <select id="set-sidebar" class="input-field">
+          <option value="open" {% if g.prefs.sidebar_state == 'open' %}selected{% endif %}>Expanded</option>
+          <option value="collapsed" {% if g.prefs.sidebar_state == 'collapsed' %}selected{% endif %}>Collapsed</option>
+        </select>
+      </div>
+      <button id="set-save-prefs" type="button" class="btn btn-primary btn-sm">Save Preferences</button>
+    </div>
+  </div>
+
+  <!-- Change Password -->
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:16.5px;font-weight:700;">Security &amp; Password</h2>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <input id="set-curr-pw" class="input-field" type="password" placeholder="Current password" />
+      <input id="set-new-pw" class="input-field" type="password" placeholder="New password (min 6 chars)" />
+      <button id="set-pw-btn" type="button" class="btn btn-secondary btn-sm">Update Password</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function(){
+  document.getElementById("set-save-prefs").addEventListener("click", async () => {
+    const theme = document.getElementById("set-theme").value;
+    const sidebar_state = document.getElementById("set-sidebar").value;
+    await fetch("/api/preferences/theme", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({theme}) });
+    await fetch("/api/preferences/sidebar", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({sidebar_state}) });
+    document.documentElement.setAttribute("data-theme", theme);
+    document.getElementById("lifeos-shell").classList.toggle("sidebar-collapsed", sidebar_state === "collapsed");
+    window.showToast("Preferences saved");
+  });
+
+  document.getElementById("set-pw-btn").addEventListener("click", async () => {
+    const current_password = document.getElementById("set-curr-pw").value;
+    const new_password = document.getElementById("set-new-pw").value;
+    const res = await fetch("/api/auth/change-password", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({current_password, new_password})
+    });
+    const d = await res.json();
+    if(!res.ok){ window.showToast(d.error || "Failed to update password"); return; }
+    document.getElementById("set-curr-pw").value = "";
+    document.getElementById("set-new-pw").value = "";
+    window.showToast("Password updated successfully");
+  });
+})();
+</script>
+{% endblock %}

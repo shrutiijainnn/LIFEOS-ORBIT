@@ -1,0 +1,420 @@
+/* ==========================================================================
+   LIFEOS ORBIT — LIA SPACE MODULE
+   Visually faithful to approved LIA Space Welcome & Thinking references
+   ========================================================================== */
+
+.lia-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.lia-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 16px;
+  height: calc(100vh - 176px);
+  min-height: 490px;
+  max-height: 680px;
+  align-items: stretch;
+}
+
+.lia-layout > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Left Chat History Card */
+.lia-sidebar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  height: 100%;
+}
+
+.lia-new-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.lia-new-chat-btn {
+  flex: 1;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #5652f5 0%, #7d5cff 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px var(--brand-glow);
+}
+
+.lia-new-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+}
+
+.lia-search-wrap {
+  position: relative;
+}
+
+.lia-search-wrap svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.lia-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 33px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.lia-chat-groups {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lia-group-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 8px 6px 4px;
+}
+
+.lia-chat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: background var(--transition);
+}
+
+.lia-chat-item:hover {
+  background: var(--bg-subtle);
+}
+
+.lia-chat-item.active {
+  background: var(--brand-soft);
+  color: var(--text-primary);
+}
+
+.lia-chat-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Right Main Chat Workspace */
+.lia-main-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 20px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.lia-welcome {
+  margin: auto 0;
+  text-align: center;
+  padding: 2px 4px;
+  overflow-y: auto;
+}
+
+.lia-robot-hero-wrap {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, transparent 72%);
+  display: grid;
+  place-items: center;
+  animation: liaFloat 3.4s ease-in-out infinite;
+}
+
+.lia-robot-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(91, 78, 246, 0.18);
+}
+
+@keyframes liaFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.lia-gradient-word {
+  background: linear-gradient(90deg, #5b4ef6, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lia-caps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.lia-cap-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.lia-cap-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.lia-cap-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.lia-cap-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Conversation Thread */
+.lia-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 6px 4px 12px;
+}
+
+.lia-msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.lia-msg-row.user {
+  justify-content: flex-end;
+}
+
+.lia-mini-bot-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.lia-bubble {
+  max-width: 78%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lia-bubble.user {
+  background: var(--pastel-lavender-bg);
+  border: 1px solid rgba(91, 78, 246, 0.18);
+  color: var(--text-primary);
+}
+
+.lia-bubble.lia {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+/* Compact Floating Robot Thinking State */
+.lia-thinking-stage {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.lia-thinking-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-secondary);
+  width: fit-content;
+}
+
+.lia-robot-thinking-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 36px;
+}
+
+.lia-robot-thinking-img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 22px var(--brand-glow);
+  animation: liaFloat 2.4s ease-in-out infinite;
+}
+
+.lia-thinking-callout {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.thinking-dots {
+  display: inline-flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.thinking-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  animation: dotPulse 1.2s infinite ease-in-out;
+}
+
+.thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+.thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotPulse {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Composer */
+.lia-composer {
+  margin-top: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  padding: 12px 14px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.lia-composer-textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  resize: none;
+}
+
+.lia-composer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.lia-tool-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lia-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.lia-pill-btn:hover,
+.lia-pill-btn.active {
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.lia-send-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #5652f5, #7d5cff);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px var(--brand-glow);
+  flex-shrink: 0;
+}
+
+.lia-composer .lselect-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+@media (max-width: 960px) {
+  .lia-layout { grid-template-columns: 1fr; height: auto; max-height: none; }
+  .lia-sidebar-card { max-height: 240px; }
+  .lia-caps-grid { grid-template-columns: 1fr; }
+}

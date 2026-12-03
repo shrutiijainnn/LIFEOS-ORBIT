@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}Connected Universe · LIFEOS ORBIT{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/connected_universe.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:16px;">
+  <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;color:var(--brand-primary);text-transform:uppercase;">CONNECTED UNIVERSE</div>
+  <h1 style="margin:3px 0;font-size:28px;font-weight:800;">Everything is <span class="cu-title-grad">Connected</span></h1>
+  <p style="margin:0;color:var(--text-muted);font-size:14px;">See how your goals, knowledge, tasks, documents, and ideas are linked — get a bigger picture of your life.</p>
+</div>
+
+<div class="cu-top-grid">
+  <!-- LEFT ORBITAL GRAPH CANVAS -->
+  <div class="cu-canvas-card" id="cu-canvas-card">
+    <div class="cu-zoom-bar">
+      <button id="cu-zoom-in" type="button" class="cu-zoom-btn" title="Zoom in">+</button>
+      <button id="cu-zoom-out" type="button" class="cu-zoom-btn" title="Zoom out">-</button>
+      <button id="cu-zoom-reset" type="button" class="cu-zoom-btn" title="Center map">⌖</button>
+    </div>
+
+    <div class="cu-graph-stage">
+      <svg id="cu-lines-svg" viewBox="0 0 640 360" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></svg>
+      <div id="cu-orb-layer" class="cu-orb-layer"></div>
+    </div>
+
+    <div class="cu-graph-bottom">
+      <div class="cu-legend">
+        <span><i style="background:#a855f7;"></i> Strongly Connected</span>
+        <span><i style="background:#06b6d4;"></i> Moderately Connected</span>
+        <span><i style="background:#3b82f6;"></i> New Connection</span>
+      </div>
+      <button id="cu-fullmap-btn" type="button" class="btn btn-secondary btn-sm">View Full Map &rarr;</button>
+    </div>
+  </div>
+
+  <!-- RIGHT KEY CONNECTIONS -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;font-size:16.5px;font-weight:700;">Key Connections</h2>
+      <a href="/module/you" style="font-size:12.5px;font-weight:600;color:var(--brand-primary);">View All &rarr;</a>
+    </div>
+    <div id="cu-connections-list" style="display:flex;flex-direction:column;gap:10px;font-size:13px;"></div>
+  </div>
+</div>
+
+<!-- BOTTOM 3-COLUMN ROW -->
+<div class="cu-bottom-3col">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;font-size:16px;font-weight:700;">Cross-Module Links</h2>
+      <span class="badge">Live</span>
+    </div>
+    <div id="cu-cross-links" style="display:flex;flex-direction:column;gap:9px;"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;font-size:16px;font-weight:700;">Recent Activity in the Universe</h2>
+      <a href="/" style="font-size:12px;font-weight:600;color:var(--brand-primary);">View All &rarr;</a>
+    </div>
+    <div id="cu-activity-list" style="display:flex;flex-direction:column;gap:9px;font-size:13px;"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;font-size:16px;font-weight:700;">Explore Connections</h2>
+    </div>
+    <div id="cu-explore-grid" class="cu-explore-grid"></div>
+  </div>
+</div>
+
+<!-- Fullscreen Map Modal -->
+<div id="cu-modal-backdrop" class="cu-modal-backdrop">
+  <div class="card" style="width:min(960px, 100%);padding:22px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;font-size:18px;font-weight:700;">Full Knowledge Universe</h2>
+      <button id="cu-modal-close" type="button" class="btn btn-secondary btn-sm">Close</button>
+    </div>
+    <div id="cu-modal-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function(){
+  const linesSvg = document.getElementById("cu-lines-svg");
+  const orbLayer = document.getElementById("cu-orb-layer");
+  const modalBackdrop = document.getElementById("cu-modal-backdrop");
+  let scale = 1;
+
+  function applyZoom(){
+    orbLayer.style.transform = `scale(${scale})`;
+    linesSvg.style.transform = `scale(${scale})`;
+  }
+  document.getElementById("cu-zoom-in").addEventListener("click", () => { scale = Math.min(1.28, scale + 0.1); applyZoom(); });
+  document.getElementById("cu-zoom-out").addEventListener("click", () => { scale = Math.max(0.8, scale - 0.1); applyZoom(); });
+  document.getElementById("cu-zoom-reset").addEventListener("click", () => { scale = 1; applyZoom(); });
+
+  document.getElementById("cu-fullmap-btn").addEventListener("click", () => modalBackdrop.classList.add("open"));
+  document.getElementById("cu-modal-close").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+  modalBackdrop.addEventListener("click", (e) => { if(e.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
+
+  async function loadGraph(){
+    const res = await fetch("/api/universe/graph");
+    if(!res.ok) return;
+    const data = await res.json();
+    const nodes = data.nodes || [];
+
+    // Arrange 8 nodes in clean orbital ellipse around center (50%, 50%)
+    const coords = [
+      { x: 50, y: 15 },
+      { x: 76, y: 26 },
+      { x: 84, y: 50 },
+      { x: 76, y: 74 },
+      { x: 50, y: 86 },
+      { x: 24, y: 74 },
+      { x: 15, y: 50 },
+      { x: 24, y: 26 },
+    ];
+
+    const cx = 320, cy = 180;
+    let svgLines = `<ellipse cx="${cx}" cy="${cy}" rx="205" ry="125" fill="none" stroke="#6366f1" stroke-opacity="0.22" stroke-dasharray="5 5"/>`;
+    svgLines += `<ellipse cx="${cx}" cy="${cy}" rx="135" ry="82" fill="none" stroke="#8b5cf6" stroke-opacity="0.16"/>`;
+
+    let htmlNodes = `
+      <a href="/module/you" class="cu-center-you" title="Open YOU Profile">
+        <span style="font-size:22px;">👤</span>
+        <strong style="font-size:13px;margin-top:2px;">${data.hub_label}</strong>
+      </a>`;
+
+    nodes.forEach((n, idx) => {
+      const pos = coords[idx % coords.length];
+      const xSvg = (pos.x / 100) * 640;
+      const ySvg = (pos.y / 100) * 360;
+      const mx = (cx + xSvg) / 2;
+      const my = (cy + ySvg) / 2;
+      svgLines += `
+        <line x1="${cx}" y1="${cy}" x2="${xSvg}" y2="${ySvg}" stroke="${n.color}" stroke-opacity="0.58" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <circle cx="${mx}" cy="${my}" r="3.2" fill="${n.color}"/>`;
+
+      htmlNodes += `
+        <a href="${n.route}" class="cu-node-anchor" style="left:${pos.x}%;top:${pos.y}%;--node-color:${n.color};--node-glow:${n.color}55;">
+          <div class="cu-node-orb">
+            <span>${n.icon}</span>
+            <span class="cu-node-count">${n.count}</span>
+          </div>
+          <span class="cu-node-pill">${n.label}</span>
+        </a>`;
+    });
+
+    linesSvg.innerHTML = svgLines;
+    orbLayer.innerHTML = htmlNodes;
+
+    // Key Connections
+    const connEl = document.getElementById("cu-connections-list");
+    connEl.innerHTML = (data.key_connections || []).map(c => `
+      <a href="${c.route}" class="cu-link-row">
+        <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+          <div class="cu-link-icon accent-${c.bg} module-icon-box">${c.icon}</div>
+          <div style="min-width:0;">
+            <strong style="font-size:13px;display:block;">${c.title}</strong>
+            <span style="font-size:11.5px;color:var(--text-muted);">${c.detail}</span>
+          </div>
+        </div>
+        <span class="modern-arrow-orb" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>`).join("");
+
+    // Cross-Module Links
+    document.getElementById("cu-cross-links").innerHTML = (data.cross_links || []).map(l => `
+      <a href="${l.route}" class="cu-link-row">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="cu-link-icon accent-${l.bg} module-icon-box">${l.icon}</div>
+          <div style="min-width:0;">
+            <strong style="font-size:13px;display:block;">${l.title}</strong>
+            <span style="font-size:11.5px;color:var(--text-muted);">${l.sub}</span>
+          </div>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:6px;"><span class="badge">${l.count}</span><span class="modern-arrow-orb" style="width:26px;height:26px;" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </a>`).join("");
+
+    // Recent Activity
+    document.getElementById("cu-activity-list").innerHTML = data.activity.length
+      ? data.activity.map(a => `
+          <div class="cu-link-row">
+            <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+              <span style="width:9px;height:9px;border-radius:50%;background:var(--brand-primary);flex-shrink:0;"></span>
+              <span style="font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${a.summary}</span>
+            </div>
+            <span class="badge">${a.module_slug}</span>
+          </div>`).join("")
+      : '<div class="empty-state" style="padding:20px;"><div class="empty-state-title">No activity yet</div></div>';
+
+    // Explore Connections 2x4 Grid
+    document.getElementById("cu-explore-grid").innerHTML = nodes.map(n => `
+      <a href="${n.route}" class="cu-explore-tile accent-${n.bg}">
+        <div class="cu-explore-orb" style="background:${n.color}28;border:1.5px solid ${n.color};">${n.icon}</div>
+        <div style="font-size:11.5px;font-weight:700;">${n.label}</div>
+        <div style="font-size:10.5px;color:var(--text-muted);">${n.count} linked</div>
+      </a>`).join("");
+
+    // Modal Summary
+    document.getElementById("cu-modal-summary").innerHTML = nodes.map(n => `
+      <a href="${n.route}" class="cu-link-row accent-${n.bg}">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">${n.icon}</span>
+          <div><strong>${n.label}</strong><div style="font-size:12px;color:var(--text-muted);">${n.count} item(s)</div></div>
+        </div>
+        <span class="modern-arrow-orb" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>`).join("");
+  }
+
+  loadGraph();
+})();
+</script>
+{% endblock %}
